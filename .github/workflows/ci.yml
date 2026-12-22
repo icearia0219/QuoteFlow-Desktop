@@ -1,0 +1,58 @@
+name: QuoteFlow checks
+
+"on":
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      npm_config_ignore_scripts: "true"
+      npm_config_audit: "false"
+      npm_config_fund: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Check source distribution
+        run: |
+          node --test scripts/check-source.test.mjs scripts/source-snapshot.test.mjs
+          node desktop/icon.cjs --check
+          node scripts/check-source.mjs
+          node scripts/source-snapshot.mjs
+          node scripts/source-snapshot.mjs --check
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Check Go packages
+        run: |
+          go test -tags=nomsgpack ./...
+          go vet -tags=nomsgpack ./...
+
+      - name: Type-check and build web UI
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Compile desktop host and test policies
+        working-directory: desktop
+        run: |
+          npm ci
+          npm test

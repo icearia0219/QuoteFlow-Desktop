@@ -1,0 +1,81 @@
+.qfo {
+  color: #222327;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qfo .qfo-hint,
+.qfo .qfo-amount {
+  color: #60636b;
+}
+.qfo .qfo-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.qfo .qfo-group {
+  padding-block: 16px;
+  border-top: 1px solid #e7e8eb;
+}
+.qfo .qfo-group h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.qfo .qfo-common + .qfo-common {
+  margin-top: 10px;
+}
+.qfo .qfo-amount,
+.qfo .qfo-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.qfo .qfo-total {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.qfo .qfo-total strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.qfo .qfo-select {
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px solid #c3d8f4;
+  background: white;
+  border-radius: 9px;
+  color: #145cb9;
+  font-weight: 500;
+  cursor: pointer;
+}
+.qfo .qfo-select:disabled {
+  color: #74777c;
+  border-color: #e3e4e7;
+  cursor: not-allowed;
+}
+.qfo .qfo-select:hover:not(:disabled) {
+  background: #f4f8fe;
+}
+.qfo .qfo-select:focus-visible {
+  outline: 2px solid #145cb9;
+  outline-offset: 2px;
+}
+.qfo-notice {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  color: #915000;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.qfo-notice svg {
+  flex: none;
+  margin-top: 2px;
+}

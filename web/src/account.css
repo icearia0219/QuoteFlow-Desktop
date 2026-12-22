@@ -1,0 +1,266 @@
+.qf-auth {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 5vh, 66px) 24px;
+  background: white;
+}
+.qf-auth section {
+  width: min(100%, 360px);
+  margin-bottom: clamp(0px, 3vh, 32px);
+}
+.qf-wordmark {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 24px;
+  letter-spacing: -0.9px;
+  font-weight: 700;
+}
+.qf-auth h1 {
+  margin: 34px 0 0;
+  font-size: 23px;
+  letter-spacing: -0.65px;
+}
+.qf-auth p,
+.qf-auth small {
+  font-size: 13px;
+  color: #68686b;
+  line-height: 1.65;
+}
+.qf-workspace-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 18px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #f1f1f3;
+}
+.qf-workspace-choice button {
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.qf-workspace-choice button:hover {
+  color: var(--ink);
+}
+.qf-workspace-choice button[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #00000016;
+}
+.qf-auth h1 + p,
+.qf-workspace-choice + p {
+  margin: 12px 0 0;
+}
+.qf-auth form {
+  margin-top: 23px;
+  display: grid;
+  gap: 17px;
+}
+.qf-auth label {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+}
+.qf-auth .field,
+.qf-auth .btn {
+  min-height: 43px;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px 13px;
+}
+.qf-auth .field {
+  font-weight: 400;
+}
+.qf-auth .field::placeholder {
+  color: #959599;
+}
+.qf-auth .primary {
+  margin-top: 6px;
+}
+.qf-auth .primary svg {
+  transition: transform 0.16s ease;
+}
+.qf-auth .primary:hover svg {
+  transform: translateX(3px);
+}
+.qf-auth .warning {
+  margin: 0;
+}
+.switch-signin {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 19px;
+  font-size: 13px;
+}
+.qf-auth .link {
+  font-weight: 580;
+  padding: 3px 0;
+}
+.qf-auth .link:hover,
+.qf-approval a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.demo-access {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.demo-access small {
+  font-size: 12px;
+  display: block;
+  margin-top: 10px;
+}
+.profile > div {
+  min-width: 0;
+}
+.profile b,
+.profile small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.user:hover {
+  background: #e2e2e3;
+}
+.qf-team {
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.qf-user-row,
+.qf-members-title,
+.qf-roster > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.qf-user-row h2 {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.qf-user-row small {
+  font-weight: 400;
+}
+.qf-user-row .grow > span {
+  display: block;
+  color: #707075;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.qf-user-row .grow {
+  flex-basis: 100px;
+}
+.qf-members-title {
+  border-top: 1px solid var(--line);
+  margin: 20px 0 4px;
+  padding-top: 17px;
+  gap: 6px;
+}
+.qf-members-title .btn {
+  margin-left: auto;
+  min-height: 33px;
+  font-size: 13px;
+}
+.qf-members-title .icon svg {
+  width: 15px;
+}
+.qf-roster > div {
+  padding: 13px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.qf-roster span {
+  margin-left: auto;
+  color: #5f5f63;
+}
+.qf-team.settings p:last-of-type {
+  font-size: 13px;
+  margin: 15px 0 0;
+}
+.qf-code {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+}
+.qf-approval p {
+  font-size: 13px;
+  color: #606064;
+  margin-top: 12px;
+}
+.qf-personal-summary {
+  border-block: 1px solid var(--line);
+  max-height: min(28vh, 210px);
+  overflow: auto;
+  font-size: 13px;
+}
+.qf-personal-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+.qf-personal-summary > div + div {
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.qf-approval dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: 13px;
+  gap: 10px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+.qf-approval dt {
+  color: var(--muted);
+}
+.qf-approval dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qf-approval a {
+  color: var(--ink);
+  font-weight: 560;
+  margin-left: 6px;
+}
+@media (max-width: 480px) {
+  .qf-auth .field {
+    font-size: 16px;
+  }
+  .qf-auth .field::placeholder {
+    font-size: 14px;
+  }
+  .qf-user-row .avatar {
+    display: none;
+  }
+  .qf-user-row .btn {
+    padding-inline: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qf-auth section,
+  .qf-auth form {
+    animation: qf-signin 0.18s ease-out;
+  }
+}
+@keyframes qf-signin {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

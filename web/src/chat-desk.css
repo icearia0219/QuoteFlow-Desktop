@@ -1,0 +1,529 @@
+.content:has(.desk-page) {
+  padding: 0;
+  max-width: none;
+  width: 100%;
+}
+.desk-page {
+  --desk-chrome: 58px;
+  height: max(440px, calc(100dvh - var(--desk-chrome)));
+  display: flex;
+  flex-direction: column;
+  container: desk / inline-size;
+  color: #212328;
+  font-size: 14px;
+  --desk-edge: #e7e9ed;
+  --desk-space: clamp(16px, 1.6vw, 28px);
+  background: #fff;
+}
+.desktop-shell .desk-page {
+  --desk-chrome: 96px;
+}
+.desk-dialog .chat-feed time {
+  margin-left: 9px;
+}
+.desk-page .desk-tools,
+.desk-page .desk-between,
+.desk-page .desk-line,
+.desk-page .desk-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.desk-page .desk-tools {
+  flex: none;
+  padding: 12px var(--desk-space);
+  border-block: 1px solid var(--desk-edge);
+  min-height: 58px;
+  flex-wrap: wrap;
+}
+.desk-page h1,
+.desk-page h2,
+.desk-page p {
+  margin: 0;
+}
+.desk-page h1 {
+  font-size: 18px;
+}
+.desk-page h2,
+.desk-page h3 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.desk-page b {
+  font-weight: 600;
+}
+.desk-page small,
+.desk-page time,
+.desk-page .desk-clip,
+.desk-page .desk-rooms nav {
+  font-size: 13px;
+  font-weight: 400;
+  color: #636873;
+}
+.desk-page .link,
+.desk-page .desk-facts a {
+  color: #155ead;
+  font-size: 13px;
+  font-weight: 500;
+}
+.desk-page .link:hover,
+.desk-page .desk-facts a:hover {
+  text-decoration: underline;
+}
+.desk-page .warning {
+  margin: 8px 14px;
+}
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(233px, 24%) minmax(0, 1fr) minmax(265px, 27%);
+  flex: 1 1 auto;
+  min-height: 0;
+  border-bottom: 1px solid var(--desk-edge);
+  position: relative;
+}
+.desk-rooms,
+.desk-list,
+.desk-inspector {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.desk-rooms {
+  background: #fbfbfc;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--desk-edge);
+}
+.desk-rooms nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: transparent;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--desk-edge);
+}
+.desk-rooms nav button {
+  padding: 12px 1px;
+  color: inherit;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+.desk-rooms nav button[aria-pressed='true'] {
+  border-color: #25272a;
+  color: #1e2023;
+  font-weight: 600;
+}
+.desk-search {
+  position: relative;
+  padding: 15px 14px 0;
+}
+.desk-search input {
+  height: 34px;
+  width: 100%;
+  padding: 0 10px 0 31px;
+  border-radius: 9px;
+  border: 1px solid var(--desk-edge);
+  background: white;
+  font-size: 13px;
+}
+.desk-search svg {
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  color: #787f8d;
+}
+.desk-list a {
+  display: block;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eceef0;
+}
+.desk-list a:hover,
+.desk-more button:hover {
+  background: #f4f5f6;
+}
+.desk-list a[aria-current] {
+  background: #eef1f5;
+  box-shadow: inset 2px 0 #30343a;
+}
+.desk-list .desk-line,
+.desk-price {
+  font-variant-numeric: tabular-nums;
+}
+.desk-list .desk-line time {
+  margin-left: auto;
+}
+.desk-list .desk-clip,
+.desk-list .desk-line small,
+.desk-list .desk-line b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.desk-list .desk-line b {
+  flex-shrink: 0;
+  max-width: 58%;
+  font-size: 15px;
+}
+.desk-list .desk-clip {
+  color: #454a51;
+  margin-block: 6px;
+}
+.desk-list .desk-note {
+  color: #345f95;
+}
+.desk-page .desk-warn,
+.desk-state {
+  color: #925000;
+  font-size: 13px;
+}
+.desk-dialog.chat-window {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+.desk-dialog header {
+  padding: 14px var(--desk-space);
+  min-height: 72px;
+  gap: 6px;
+}
+.desk-dialog header .actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.desk-dialog header .actions .btn,
+.desk-page .btn {
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 9px;
+  height: 32px;
+  padding: 0 11px;
+}
+.desk-dialog header button.link {
+  color: #565c64;
+}
+.desk-who {
+  flex: 1;
+  min-width: 85px;
+}
+.desk-who > small {
+  display: block;
+  margin-top: 3px;
+}
+.desk-dialog .desk-more {
+  position: relative;
+}
+.desk-more summary,
+.desk-dialog details summary {
+  cursor: pointer;
+  list-style: none;
+  color: #666c74;
+  font-size: 13px;
+}
+.desk-more summary {
+  display: flex;
+  padding: 5px;
+}
+.desk-more > div {
+  position: absolute;
+  right: 0;
+  min-width: 125px;
+  top: 100%;
+  background: #fff;
+  border: 1px solid var(--desk-edge);
+  border-radius: 10px;
+  z-index: 3;
+  padding: 4px;
+  box-shadow: 0 5px 15px #1521340c;
+}
+.desk-more button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.desk-dialog .chat-invite {
+  font-size: 12px;
+  padding: 8px var(--desk-space);
+  background: #fbfbfc;
+}
+.desk-dialog .chat-invite .actions {
+  gap: 10px;
+}
+.desk-dialog .chat-feed {
+  padding: 20px var(--desk-space) 10px;
+  min-height: 145px;
+  flex: 1 0 145px;
+}
+.desk-dialog .chat-bubble,
+.chat-guest .chat-bubble {
+  border-radius: 14px;
+  font-size: 15px;
+  padding: 9px 14px;
+  max-width: 80%;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.desk-dialog .chat-feed .outgoing .chat-bubble,
+.chat-guest .chat-feed .outgoing .chat-bubble {
+  border-radius: 14px;
+  color: #202832;
+  background: #e5f2ff;
+}
+.desk-dialog .chat-feed > div:has(+ div:not(:has(small))) {
+  margin-bottom: 6px;
+}
+.desk-dialog .desk-pin-tag {
+  margin-left: 8px;
+  color: #235a9f;
+}
+.desk-dialog footer.desk-pin-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: #626872;
+  font-size: 13px;
+}
+.desk-pin-note span {
+  margin-right: auto;
+}
+.desk-dialog .chat-feed > div:has(.desk-pin-tag) .chat-bubble[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px #d9e7f9;
+  border-color: #6994ce;
+}
+.desk-stack,
+.desk-dialog footer {
+  flex-shrink: 0;
+}
+.desk-stack {
+  margin-inline: var(--desk-space);
+}
+.desk-dialog .desk-stack footer {
+  padding: 10px 0 16px;
+  font-size: 13px;
+}
+.desk-dialog .desk-stack footer .link {
+  margin: 0;
+}
+.desk-dialog .desk-stack footer label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.desk-dialog .desk-stack textarea.field {
+  padding: 12px 14px;
+  border-color: #dcdfe4;
+  border-radius: 12px;
+  min-height: 79px;
+  margin-block: 9px;
+  font-size: 15px;
+  max-height: 220px;
+}
+.desk-suggestion,
+.desk-state {
+  padding: 15px 0;
+  border-top: 1px solid var(--desk-edge);
+}
+.desk-state button,
+.desk-warn button {
+  margin-inline: 8px;
+}
+.desk-suggestion p,
+.desk-preview p {
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+  max-height: 145px;
+  overflow: auto;
+}
+.desk-suggestion .desk-between {
+  flex-wrap: wrap;
+}
+.desk-suggestion small {
+  margin-left: 8px;
+}
+.desk-preview {
+  padding: 8px 0 15px;
+  overflow-wrap: anywhere;
+}
+.desk-preview small {
+  display: block;
+  margin: 6px 0;
+}
+.desk-inspector {
+  border-left: 1px solid var(--desk-edge);
+  padding-inline: var(--desk-space);
+}
+.desk-inspector > button {
+  float: right;
+  margin-top: 14px;
+}
+.desk-facts {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.desk-facts section:not(.qfo-group) {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--desk-edge);
+}
+.desk-facts h2 {
+  margin-bottom: 14px;
+}
+.desk-facts .desk-between {
+  align-items: baseline;
+}
+.desk-facts p {
+  margin-block: 8px;
+  line-height: 1.6;
+}
+.desk-facts dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px;
+}
+.desk-facts dt {
+  color: #656c73;
+}
+.desk-facts dd {
+  margin: 0;
+}
+.desk-items > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+.desk-items .desk-price {
+  margin-top: 7px;
+}
+.desk-items > div:last-child {
+  border-bottom: none;
+}
+.desk-items strong {
+  font-size: 18px;
+}
+.desk-page .desk-quote-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #155ead;
+  font-weight: 500;
+  font-size: 14px;
+  width: 100%;
+  min-height: 36px;
+  background: #f1f6fd;
+  border-radius: 9px;
+  margin: 14px 0 10px;
+}
+.desk-quote-action:enabled:hover {
+  background: #e5effc;
+}
+.desk-follow {
+  padding-top: 9px;
+  font-size: 13px;
+  color: #565c64;
+}
+.desk-stack .desk-guard {
+  padding: 9px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--desk-edge);
+}
+.desk-page .desk-open-facts,
+.desk-page .desk-back {
+  display: none;
+}
+@container desk (max-width: 940px) {
+  .desk-grid {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .desk-inspector {
+    display: none;
+  }
+  .show-facts .desk-inspector {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 5;
+    width: min(365px, 100%);
+    background: #fff;
+    box-shadow: -4px 0 22px #24303b0d;
+  }
+  .desk-page .desk-open-facts {
+    display: inline-flex;
+  }
+}
+@container desk (max-width: 690px) {
+  .desk-grid {
+    display: block;
+  }
+  .desk-page .desk-tools {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .desk-page .desk-tools .actions {
+    gap: 7px;
+  }
+  .desk-page .desk-tools h1 {
+    font-size: 16px;
+  }
+  .desk-rooms {
+    display: none;
+  }
+  .desk-page .desk-back {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .desk-page .show-list .desk-rooms {
+    display: flex;
+    height: 100%;
+  }
+  .desk-page .show-list .desk-dialog,
+  .desk-page .show-list .desk-inspector {
+    display: none;
+  }
+  .desk-dialog header,
+  .desk-dialog .chat-feed {
+    padding-inline: 12px;
+  }
+  .desk-dialog header .actions {
+    gap: 5px;
+  }
+  .desk-dialog .desk-who h2 {
+    font-size: 15px;
+  }
+  .desk-dialog .desk-stack .desk-between {
+    flex-wrap: wrap;
+  }
+  .desk-dialog .desk-stack footer label {
+    font-size: 12px;
+  }
+  .desk-suggestion {
+    padding-block: 10px;
+  }
+  .desk-suggestion p {
+    max-height: 105px;
+  }
+  .desk-stack {
+    margin-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-facts {
+    animation: qf-desk-appear 0.14s ease-out;
+  }
+  @keyframes qf-desk-appear {
+    from {
+      opacity: 0.5;
+      transform: translateX(4px);
+    }
+  }
+}

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_USER: quoteflow
+      POSTGRES_DB: quoteflow
+      POSTGRES_PASSWORD: ${QUOTEFLOW_DB_PASSWORD:?Set QUOTEFLOW_DB_PASSWORD in .env before first startup}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quoteflow", "-d", "quoteflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${QUOTEFLOW_PORT:-8787}:8787"
+    environment:
+      QUOTEFLOW_CONTAINER: "1"
+      QUOTEFLOW_DATABASE_URL: "postgres://quoteflow@db:5432/quoteflow?sslmode=disable"
+      # lib/pq reads the password separately, avoiding URL-escaping requirements.
+      PGPASSWORD: ${QUOTEFLOW_DB_PASSWORD:?Set QUOTEFLOW_DB_PASSWORD in .env before first startup}
+      QUOTEFLOW_EMPTY: "${QUOTEFLOW_EMPTY:-0}"
+      QUOTEFLOW_MODEL: "${QUOTEFLOW_MODEL:-}"
+      QUOTEFLOW_BASE_URL: "${QUOTEFLOW_BASE_URL:-}"
+      QUOTEFLOW_API_KEY: "${QUOTEFLOW_API_KEY:-}"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8787/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  pgdata:

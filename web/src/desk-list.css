@@ -1,0 +1,160 @@
+/* Conversation list, search and message navigation. */
+.desk-rooms {
+  container: conversationIndex / inline-size;
+}
+.desk-rooms .desk-search {
+  flex: none;
+  padding: 14px 12px 0;
+}
+.desk-rooms .desk-search input {
+  font-size: 13px;
+  padding-right: 23px;
+  border-color: #dfe1e5;
+}
+.desk-rooms .desk-search input:focus {
+  outline: 2px solid #d6e5f8;
+  border-color: #8eb5e5;
+}
+.desk-rooms .desk-search kbd {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+}
+.desk-rooms kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 11px;
+  min-width: 17px;
+  height: 18px;
+  border: 1px solid var(--desk-edge);
+  border-radius: 4px;
+  color: #646a74;
+  background: #fff;
+  pointer-events: none;
+}
+.desk-rooms nav[aria-label] {
+  flex: none;
+  padding: 2px 10px 0;
+  gap: 3px;
+}
+.desk-rooms nav[aria-label] button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  padding-inline: 0;
+  min-height: 44px;
+  margin-bottom: -1px;
+}
+.desk-rooms nav[aria-label] button:hover {
+  color: #17191c;
+}
+.desk-rooms nav button span {
+  color: #71757e;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.desk-rooms nav [aria-pressed='true'] span {
+  color: #25272a;
+}
+.desk-rooms .desk-list {
+  flex: 1 1 auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+.desk-rooms .desk-list a {
+  padding: 14px;
+}
+.desk-rooms .desk-list a:focus-visible {
+  outline: 2px solid #7ca7df;
+  outline-offset: -2px;
+}
+.desk-rooms .desk-line {
+  gap: 7px;
+}
+.desk-rooms time {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.desk-rooms .desk-unread {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: #2270c9;
+  border-radius: 50%;
+}
+.desk-rooms .desk-clip {
+  margin: 6px 0;
+}
+.desk-rooms mark {
+  color: #103f7d;
+  background: #e0edfc;
+  border-radius: 2px;
+}
+.desk-shortcuts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  border-top: 1px solid var(--desk-edge);
+  padding: 11px 14px;
+}
+.desk-shortcuts span {
+  font-size: 12px;
+}
+.desk-no-results,
+.desk-no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #646a72;
+  padding: 32px 12px;
+}
+.desk-no-selection {
+  grid-column: 2/-1;
+}
+.desk-index-refresh,
+.desk-page .desk-missing {
+  flex: none;
+  border-bottom: 1px solid var(--desk-edge);
+  font-size: 13px;
+  padding: 10px 14px;
+  color: #925000;
+}
+.desk-index-refresh {
+  color: #155ead;
+  background: #f3f7fc;
+}
+.desk-dialog .chat-bubble[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px #a4b3c6;
+  background: #f3f6fa;
+}
+@container conversationIndex (max-width: 298px) {
+  .desk-rooms nav[aria-label] button {
+    gap: 3px;
+    font-size: 12px;
+  }
+}
+@container conversationIndex (max-width: 267px) {
+  .desk-rooms nav[aria-label] button {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 8px 6px;
+  }
+}
+@container desk (max-width: 690px) {
+  .desk-no-selection,
+  .desk-shortcuts,
+  .desk-search kbd {
+    display: none;
+  }
+}

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>QuoteFlow 0.34.1 · 本地验收清单</title>
+  <style>
+    * {box-sizing:border-box}
+    :root {font:15px/1.65 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:#202023;background:#fafafa;--line:#e6e6e8;--muted:#66666e;--ink:#1d1d20}
+    body,h1,h2,h3,p,ul,ol,dl,dd {margin:0}
+    a {color:inherit;text-underline-offset:4px}
+    button,input {font:inherit;color:inherit}
+    button,input,label {cursor:pointer}
+    button {background:none;border:none;padding:0}
+    a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #6d79ac;outline-offset:4px}
+    strong,b,h2,h3 {font-weight:620}
+    h1 {font-size:clamp(26px,3.25vw,38px);line-height:1.32;letter-spacing:-.9px;margin:10px 0}
+    h2 {font-size:19px;line-height:1.45;letter-spacing:-.25px}
+    h3 {font-size:15px;line-height:1.5}
+    .wrap {max-width:1136px;padding:0 34px;margin:auto}
+    .top {background:white;border-bottom:1px solid var(--line)}
+    .top .wrap,.brand,.tools,.section-title,.meter,.action,.nav a {display:flex;align-items:center}
+    .top .wrap,.meter,.section-title,.nav a {justify-content:space-between;gap:12px}
+    .top .wrap {min-height:68px}
+    .brand {gap:10px;font-weight:640;letter-spacing:-.35px;font-size:17px}
+    .logo {display:block;color:var(--ink);width:27px;height:27px}
+    .version {font-size:12px;letter-spacing:.2px;color:var(--muted);font-weight:500;padding:1px 7px;border:1px solid var(--line);border-radius:6px}
+    .tools {gap:14px}
+    .action {text-decoration:none;justify-content:center;gap:7px;border:1px solid #dcdce0;border-radius:8px;padding:7px 13px;min-height:36px;line-height:1.5;font-weight:550;font-size:13px;background:white;box-shadow:0 1px 2px #12121807}
+    .action svg {width:16px;height:16px;flex:none}
+    .action:hover,.nav a:hover {background:#f3f3f5}
+    .action.dark {background:var(--ink);color:white;border-color:var(--ink)}
+    .action.dark:hover {background:#37373c}
+    .action:disabled {opacity:.55;cursor:default;background:none}
+    .action.subtle {color:#5c5c62;border-color:transparent;box-shadow:none;padding-inline:4px}
+    .intro {padding:38px 0 30px}
+    .intro p,.intro .eyebrow {color:var(--muted);font-size:14px}
+    .intro .eyebrow {font-size:12px;font-weight:600;letter-spacing:.6px}
+    .totals {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:20px 0;font-variant-numeric:tabular-nums}
+    .totals div+div {border-left:1px solid var(--line);padding-left:28px}
+    dt,.muted,.meter,.nav small,.section-title span,.privacy {color:var(--muted);font-size:13px}
+    .totals dd {font-size:clamp(20px,2.15vw,25px);font-weight:600;letter-spacing:-.5px;line-height:1.4;padding-top:3px}
+    .body {display:grid;grid-template-columns:228px minmax(0,1fr);gap:42px;padding-top:30px}
+    .side {position:sticky;top:20px;align-self:start}
+    .meter strong {color:var(--ink);font-weight:600;font-size:15px}
+    .meter span,.section-title span {font-variant-numeric:tabular-nums}
+    progress {display:block;appearance:none;width:100%;height:6px;border:none;background:#e4e4e8;border-radius:6px;overflow:hidden;accent-color:var(--ink);margin:13px 0 10px}
+    progress::-webkit-progress-bar {background:#e4e4e8}
+    progress::-webkit-progress-value {background:var(--ink);border-radius:6px}
+    progress::-moz-progress-bar {background:var(--ink)}
+    .side>.action {margin-top:17px;width:100%}
+    .nav {padding:19px 0;margin-top:21px;border-block:1px solid var(--line)}
+    .nav a {padding:8px 9px;font-size:13px;text-decoration:none;border-radius:7px;color:#44444b}
+    .nav a.active {background:#ececef;color:var(--ink);font-weight:600}
+    .nav small {font-size:12px}
+    .privacy {font-size:12px;line-height:1.8;margin-top:14px}
+    .privacy strong {color:var(--ink)}
+    .steps {min-width:0}
+    .box {border:1px solid var(--line);background:white;border-radius:13px}
+    .start {padding:21px 24px}
+    .start h2 {font-size:16px}
+    .start p,.task p,.end {font-size:14px;line-height:1.75;color:#505057;overflow-wrap:anywhere}
+    .start p {margin:9px 0 12px}
+    .start .action {display:inline-flex;max-width:100%;flex-wrap:wrap}
+    .start .file {font-weight:400;font-size:12px;color:var(--muted)}
+    .start .muted {display:block;margin-top:11px;font-size:12px}
+    .group {scroll-margin-top:18px;margin-top:30px}
+    .section-title {margin:0 0 13px}
+    .section-title span {white-space:nowrap}
+    .section-title b {font-size:13px;letter-spacing:.4px;font-weight:500;color:var(--muted);margin-right:12px}
+    ol {list-style:none;padding:0}
+    .task {position:relative;padding:19px 24px 20px 57px;scroll-margin:25px;break-inside:avoid}
+    .task+.task {border-top:1px solid #eeeeef}
+    .task input {position:absolute;top:21px;left:23px;width:19px;height:19px;accent-color:var(--ink);margin:0}
+    .task label {display:block}
+    .task p {margin-top:6px}
+    .task .expect {color:#35353b;background:#f7f7f8;border-radius:7px;padding:8px 12px;margin-top:11px;font-size:13px}
+    .expect b {font-size:12px;color:#62626b;margin-right:12px;white-space:nowrap}
+    .task.done label {color:#64646b}
+    .task.done label::after {content:"已核对";font-size:11px;font-weight:500;margin-left:10px;white-space:nowrap;color:#67676e}
+    code {font-family:inherit;color:#26262c;font-weight:570;background:#f2f2f4;font-size:.96em;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;user-select:all}
+    .optional-note {margin:-3px 0 14px}
+    .end {margin:22px 0 58px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+    .end strong {color:#202023}
+    dialog {max-width:min(420px,92vw);padding:24px;border-radius:13px;border:1px solid var(--line);color:inherit;box-shadow:0 16px 60px #1919221c}
+    dialog::backdrop {background:#19192245}
+    dialog p {margin:12px 0 20px;font-size:14px;color:#515159}
+    dialog .tools {justify-content:flex-end}
+    @media(max-width:820px){
+      .wrap {padding-inline:22px}
+      .body {grid-template-columns:minmax(0,1fr);gap:20px;padding-top:22px}
+      .side {position:static;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:22px}
+      .meter,progress,#status {grid-column:1}
+      .side>.action {grid-column:2;grid-row:1/4;margin:0}
+      .privacy {grid-column:1/-1;margin:9px 0 0}
+      .nav {display:none}
+      .intro {padding:28px 0 21px}
+      .totals div+div {padding-left:15px}
+      .task {scroll-margin:15px}
+    }
+    @media(max-width:560px){
+      .wrap {padding-inline:16px}
+      .top .wrap {min-height:58px;gap:6px}
+      .brand {font-size:15px;gap:6px}
+      .logo {width:22px;height:22px}
+      .tools {gap:7px}
+      .action {padding:7px 10px}
+      .top .action svg {display:none}
+      .version {font-size:11px;padding-inline:4px}
+      .totals {grid-template-columns:repeat(2,1fr);gap:14px 0;padding-block:14px}
+      .totals div:nth-child(3) {border-left:none;padding-left:0}
+      .side {column-gap:10px}
+      .meter strong {font-size:14px}
+      #status {font-size:12px}
+      .start {padding:17px}
+      .task {padding:16px 15px 16px 44px}
+      .task input {left:14px;top:18px}
+      .task .expect {padding:8px 10px}
+      .section-title b {margin-right:7px}
+      h2 {font-size:17px}
+      .group {margin-top:24px}
+    }
+    @media(max-width:355px){
+      .top .action {font-size:12px;padding:6px 4px}
+      .side {display:block}
+      .side>.action {margin-top:12px}
+    }
+    @page {size:A4;margin:10mm 12mm}
+    @media print {
+      :root {font-size:11pt;color:#111;background:white}
+      .wrap {padding:0;max-width:none}
+      .top .wrap {min-height:30px}
+      .top .tools,.side,.start .action,dialog,.task.done label::after {display:none!important}
+      .intro {padding:5px 0}
+      h1 {font-size:21pt;margin-block:4px}
+      .intro p,.intro .eyebrow,.section-title span,.start p,.task p,.task .expect,.end,.optional-note {font-size:10pt}
+      .totals {padding:6px 0;grid-template-columns:repeat(4,1fr)}
+      .totals dd {font-size:14pt}
+      .body {display:block;padding-top:10px}
+      .box {border:none}
+      .start {padding:0;break-inside:avoid}
+      .start p {margin:3px 0}
+      .start .muted {font-size:9pt;margin-top:3px}
+      .group {margin-top:10px}
+      .section-title {break-after:avoid;margin-bottom:5px}
+      .task {padding:3px 0 3px 24px;break-inside:avoid}
+      .task input {top:7px;left:0;width:15px;height:15px;print-color-adjust:exact}
+      h2 {font-size:13pt}
+      h3 {font-size:11pt}
+      .task .expect,.task p {margin-top:1px;line-height:1.32;font-size:9pt;padding:0;background:none}
+      .task.done label {color:#111}
+      code {padding:0;background:none}
+      .end {margin:8px 0 0;padding-top:6px;font-size:9.5pt;line-height:1.45}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><g stroke="white" fill="none" stroke-linecap="round" stroke-width="2.5"><circle cx="13" cy="13" r="7.2"/><path d="m14 14 7 7"/></g></svg>
+        QuoteFlow <span class="version">0.34.1</span>
+      </div>
+      <div class="tools">
+        <button class="action subtle" id="clear">重新开始</button>
+        <button class="action" id="print">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 12h1"/></svg>
+          打印
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="eyebrow">本地验收清单　/　0.6 – 0.34</div>
+      <h1>先用个人账号报价，再体验收款</h1>
+      <p>先用空白个人账号独立确认一份报价，再切换到演示工作区体验邮件、订单和收款。以下客户、凭证和运单均为虚构。</p>
+    </div>
+    <dl class="totals">
+      <div><dt>小号白色礼品盒</dt><dd>100 个</dd></div>
+      <div><dt>报价总额</dt><dd>¥520.00</dd></div>
+      <div><dt>先收定金</dt><dd>¥156.00</dd></div>
+      <div><dt>发货后收尾款</dt><dd>¥364.00</dd></div>
+    </dl>
+    <div class="body">
+      <aside class="side" aria-label="验收进度">
+        <div class="meter"><strong>主流程</strong><span id="count">0 / 15</span></div>
+        <progress id="meter" aria-label="主流程完成进度" value="0" max="15"></progress>
+        <div id="status" role="status" class="muted">可选检查不计入主流程</div>
+        <button class="action dark" id="next">继续下一项
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <nav class="nav" aria-label="验收章节">
+          <a href="#personal">个人账号　独立报价<small></small></a>
+          <a href="#mail">01　接收询价<small></small></a>
+          <a href="#review">02　审核与回复<small></small></a>
+          <a href="#order">03　定金与发货<small></small></a>
+          <a href="#audit">04　库存与追溯<small></small></a>
+          <a href="#more">05　可选检查<small></small></a>
+        </nav>
+        <p class="privacy" id="persist">仅在本机浏览器保存勾选进度。</p>
+        <noscript><p class="privacy">脚本未启用，可直接阅读或打印，勾选不会保存。</p></noscript>
+      </aside>
+      <div class="steps">
+        <section id="personal">
+          <div class="section-title"><h2>使用个人账号</h2><span>无需团队、密钥或联网</span></div>
+          <ol class="box">
+            <li class="task">
+              <input id="own-register" type="checkbox"><h3><label for="own-register">注册自己的账号</label></h3>
+              <p>双击同目录的 <code>启动验收版.cmd</code>，点「注册账号」，填写姓名、用户名（3–20 位）、密码（8–64 个字符），点「创建账号」。若当前是演示身份，先退出登录。</p>
+              <p class="expect"><b>核对</b>只需填写三项。进入后客户和报价为空，无需另建团队或邀请审核员。</p>
+            </li>
+            <li class="task">
+              <input id="own-data" type="checkbox"><h3><label for="own-data">添加第一位客户和一件商品</label></h3>
+              <p>在客户管理新增麦穗包装，联系人小林。到商品中心新增「白色礼品盒（小号）」，编码 <code>BX-02</code>，库存 200 个，首档单价 5.20 元。</p>
+              <p class="expect"><b>核对</b>工作台可以选择麦穗包装。建议只使用测试数据。</p>
+            </li>
+            <li class="task">
+              <input id="own-confirm" type="checkbox"><h3><label for="own-confirm">自己确认报价，导出 Excel</label></h3>
+              <p>输入 <code>要一百个小号礼品盒白色的多少钱</code>，用本地规则解析，保存草稿。核对内容后点「确认报价」，再点「导出 Excel」。</p>
+              <p class="expect"><b>核对</b>合计 520 元，草稿直接变为「已确认」，无需提交审核。若有库存或改价风险，须核实后勾选。导出不会给客户发消息。</p>
+            </li>
+            <li class="task">
+              <input id="own-backup" type="checkbox"><h3><label for="own-backup">检查加密备份和重启</label></h3>
+              <p>工作区设置中点「下载加密备份」。再点「从备份恢复」，选择刚下载的文件核对客户与报价数量，点「取消」。退出重启，用原账号登录。</p>
+              <p class="expect"><b>核对</b>原报价仍可打开。恢复确认会创建新账号副本，原账号与数据目录是解密所需条件。完成后退出账号，进入下一部分。</p>
+            </li>
+          </ol>
+        </section>
+        <section class="box start">
+          <h2>第一部分结束后，再切换到演示工作区</h2>
+          <p>在本机交付目录双击 <code>启动验收版.cmd</code>，选择「进入演示工作区」。保持本地规则模式。重启后，已录入的消息、已保存的回复、报价和订单仍在。若报价尚未保存，请在「消息中心」找到原消息，点「重新解析」并重做未保存的修改。</p>
+          <p>示例邮件 <code>sample-inquiry.eml</code> 与本清单位于同一文件夹，也可用下方链接另存。只在应用中模拟登记，请勿发送真实邮件、录入真实客户资料或实际收付款。</p>
+          <a class="action" href="sample-inquiry.eml" download="sample-inquiry.eml">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            保存示例邮件 <span class="file">.eml</span>
+          </a>
+          <span class="muted">若已做过一遍，重复导入会提示查看已有消息。请从原有进度继续。「重新开始」仅清空本页的勾选。</span>
+        </section>
+        <section class="group" id="mail">
+          <div class="section-title"><h2><b>01</b>接收询价</h2><span>0.6 · 0.7</span></div>
+          <ol class="box">
+            <li class="task">
+              <input id="import" type="checkbox"><h3><label for="import">导入邮件，核对客户</label></h3>
+              <p>进入「消息中心 → 导入邮件」，选取示例文件。预览主题“小号白色礼品盒询价”，点击「选择客户」，选「木禾生活」，再点「确认录入」。</p>
+              <p class="expect"><b>核对</b>看到林晓的询价“要一百个小号礼品盒白色的多少钱”。预览时还没有新消息，确认后只新增一条待回复消息。</p>
+            </li>
+            <li class="task">
+              <input id="quote" type="checkbox"><h3><label for="quote">解析询价，核对客户看到的回复</label></h3>
+              <p>保持「新建报价」，点「解析并核价」。分别查看左侧回复建议和右侧报价草稿。</p>
+              <p class="expect"><b>核对</b>小号白色礼品盒 100 个，每个 5.20 元，合计 <strong>520 元</strong>。对客回复里没有内部货号和操作提示。</p>
+            </li>
+            <li class="task">
+              <input id="draft" type="checkbox"><h3><label for="draft">先存回复，再保存报价</label></h3>
+              <p>先在回复建议下方点「存为回复草稿」，再点报价区域的「保存草稿」。</p>
+              <p class="expect"><b>核对</b>进入报价详情，金额 ¥520.00，状态为草稿，能看到「来源消息」。记下这张报价的编号，后面用它核对关联。</p>
+            </li>
+          </ol>
+        </section>
+        <section class="group" id="review">
+          <div class="section-title"><h2><b>02</b>审核与回复</h2><span>演示身份</span></div>
+          <ol class="box">
+            <li class="task">
+              <input id="approve" type="checkbox"><h3><label for="approve">提交审核并模拟发送</label></h3>
+              <p>依次点「提交审核」「审核通过」「标记已发送」，在每次弹窗中核实并确认。若有风险提示，先核实内容再勾选。</p>
+              <p class="expect"><b>核对</b>状态从待审核变为已审核，再到已报价。演示允许本人审核。正式团队须由未参与本版制单或提交的另一位管理员或审核员处理。</p>
+            </li>
+            <li class="task">
+              <input id="reply" type="checkbox"><h3><label for="reply">单独登记消息的回复结果</label></h3>
+              <p>点「来源消息」，核对保存的 520 元回复。可点「导出邮件草稿」查看本地文件，切勿实际发送。仅在演示中模拟已发送，勾选「我已在原渠道发送以上内容」，点「登记已回复」。</p>
+              <p class="expect"><b>核对</b>消息显示「已登记回复」。此前标记报价已发送时，消息仍待回复。点击关联的报价编号返回报价详情。</p>
+            </li>
+          </ol>
+        </section>
+        <section class="group" id="order">
+          <div class="section-title"><h2><b>03</b>定金与发货</h2><span>0.8 · 0.9</span></div>
+          <ol class="box">
+            <li class="task">
+              <input id="reserve" type="checkbox"><h3><label for="reserve">转为订单，约定先收 156 元</label></h3>
+              <p>点「转为订单」，选择「定金后发货」，填 <code>156</code>，点「确认转为订单」。</p>
+              <p class="expect"><b>核对</b>订单为待收定金，未收 520 元，「登记发货」暂不可用。BX-02 在库 1,250 个，预占 100 个，可用 1,150 个。</p>
+            </li>
+            <li class="task">
+              <input id="plan" type="checkbox"><h3><label for="plan">给两笔款项约定收款日期</label></h3>
+              <p>从订单详情点「应收跟踪」，在定金行点「设置约定」，把定金日和尾款日都选为今天，点「保存约定」。</p>
+              <p class="expect"><b>核对</b>本单显示定金 156 元、尾款 364 元。今日应收共 <strong>520 元</strong>。可点「导出对账」核对当前范围内两笔款项。</p>
+            </li>
+            <li class="task">
+              <input id="deposit" type="checkbox"><h3><label for="deposit">登记定金，再登记发货</label></h3>
+              <p>在定金行点「登记收款」，填 <code>156.00</code> 和虚构凭证号 <code>TEST-JOURNEY-01</code>，勾选核对框并确认到账。点剩余尾款行的订单，选「登记发货」，输入 <code>TEST-JOURNEY-DELIVERY</code> 并确认。</p>
+              <p class="expect"><b>核对</b>定金到账后只剩 364 元应收，订单可以发货。完成发货登记后，订单显示「待收尾款」。</p>
+            </li>
+            <li class="task">
+              <input id="balance" type="checkbox"><h3><label for="balance">收齐 364 元尾款</label></h3>
+              <p>从订单再次进入「应收跟踪」，在尾款行登记 <code>364.00</code>，使用不同的凭证号 <code>TEST-JOURNEY-02</code>。勾选核对框后确认到账。</p>
+              <p class="expect"><b>核对</b>这笔订单已从未收款项中消失。回到订单详情，状态已完成，累计到账 ¥520.00，未收金额 <strong>¥0.00</strong>。</p>
+            </li>
+          </ol>
+        </section>
+        <section class="group" id="audit">
+          <div class="section-title"><h2><b>04</b>库存与追溯</h2><span>同一笔订单</span></div>
+          <ol class="box">
+            <li class="task">
+              <input id="stock" type="checkbox"><h3><label for="stock">核对实物库存只扣了一次</label></h3>
+              <p>进入「库存管理」，查找 <code>BX-02</code> 并点「流水」。查看「订单预占」与「发货出库」两条记录，可点「查看运行轨迹」追溯操作。</p>
+              <p class="expect"><b>核对</b>预占时在库量不变。发货时在库从 1,250 降到 1,150，预占从 100 变为 0，可用仍是 1,150。两条流水关联同一订单。</p>
+            </li>
+            <li class="task">
+              <input id="trace" type="checkbox"><h3><label for="trace">从原始邮件重新找到已完成订单</label></h3>
+              <p>回到「消息中心」，选择已回复的小号白色礼品盒询价。核对关联报价的编号，再点「关联订单」。</p>
+              <p class="expect"><b>核对</b>能看到同一张已完成订单，收款流水为 156 元和 364 元两笔，且有一条发货记录。</p>
+            </li>
+          </ol>
+        </section>
+        <section class="group" id="more">
+          <div class="section-title"><h2><b>05</b>可选检查</h2><span>0.8 · 0.10 – 0.34</span></div>
+          <p class="optional-note muted">下列项目单独计数，无需填写模型密钥。每次模拟来信可勾选「新开模拟会话」。报价保存到草稿即可，无需发给客户或转订单。</p>
+          <ol class="box">
+            <li class="task">
+              <input id="manual-entry" type="checkbox"><h3><label for="manual-entry">手动记录一条线下询价</label></h3>
+              <p>在「会话工作台」点「录入来信」，选择木禾生活并填入 <code>要一百个小号礼品盒白色的多少钱</code>，确认后在消息中心点「解析并核价」。再从木禾生活的客户详情打开「录入来信」查看归属，取消第二次录入。</p>
+              <p class="expect"><b>核对</b>首次录入只增加一条手动消息，核价结果为 520 元。客户详情入口固定为当前客户。取消后没有新增来信或外发。</p>
+            </li>
+            <li class="task">
+              <input id="thread-pair" type="checkbox"><h3><label for="thread-pair">客户把 100 个改为 200 个</label></h3>
+              <p>完成演示邮件主流程后，回到「消息中心」导入同目录的 <a href="sample-reply.eml" download="sample-reply.eml">sample-reply.eml</a>，客户仍选「木禾生活」。点「只取本次来信」，核对正文，确认录入。</p>
+              <p class="expect"><b>核对</b>往来邮件中有两封来信，能回到首次询价和原报价。选「新建报价」用本地规则核价，仅本次的 200 个参与计算，按每个 4.50 元合计 900 元。无需保存或发送，原订单保持不变。</p>
+            </li>
+            <li class="task">
+              <input id="picker-inline" type="checkbox"><h3><label for="picker-inline">在输入框更换模型</label></h3>
+              <p>在工作台输入一条询价，点击输入区底部的模型菜单。未连接时选「连接模型…」，查看选项后关闭。已连接时可切换可用模型和推理档位，最后选回本地规则。</p>
+              <p class="expect"><b>核对</b>输入内容保留，切换选项不产生模型调用。实际调用和连接测试可能计费。</p>
+            </li>
+            <li class="task">
+              <input id="pref-change" type="checkbox"><h3><label for="pref-change">核对偏好冲突和撤销</label></h3>
+              <p>在微信模拟里先发「以后报价先说总价，再说单价」，到客户记忆采纳，再发「今后先报单价，再说合计」。在记忆里核对新旧原话，选择 30 天，确认替换后展开替换记录。</p>
+              <p class="expect"><b>核对</b>可定位两条来信，点「撤销替换」后恢复原偏好。</p>
+            </li>
+            <li class="task">
+              <input id="personal-model" type="checkbox"><h3><label for="personal-model">选择服务商、模型和推理强度</label></h3>
+              <p>进「工作区设置 → 模型连接」，选 OpenAI 的 gpt-5.4-mini，切换到高，再换成 gpt-4.1-mini。试选 Claude 和 DeepSeek。本项无需填写密钥或点击测试。</p>
+              <p class="expect"><b>核对</b>可用档位随模型变化，gpt-4.1-mini 只保留默认值。只改选项不会请求模型，也不会替换已连接的服务。</p>
+            </li>
+            <li class="task">
+              <input id="memory-source" type="checkbox"><h3><label for="memory-source">从偏好返回客户原话</label></h3>
+              <p>微信模拟中给木禾生活发 <code>100个多少钱？以后报价先说总价，再说单价。</code>，在同一会话再发一条新消息。打开「客户管理 → 木禾生活 → 客户记忆」，确认采纳先报总价的偏好，再点「定位原话」。</p>
+              <p class="expect"><b>核对</b>高亮的是提出偏好的那条来信，保留前后文。点「返回客户记忆」回到木禾生活。若之前已手动添加同一偏好，可用「关联原话」选择来源。</p>
+            </li>
+            <li class="task">
+              <input id="revision-source" type="checkbox"><h3><label for="revision-source">核对指定版本的改单</label></h3>
+              <p>在新的演示数据中，为木禾生活新开模拟会话，发 <code>QT-1026 V1 纸袋改成300个，盒子先不要了。</code>，在会话中查看建议和报价依据。</p>
+              <p class="expect"><b>核对</b>纸袋从 500 个改为 300 个，单价从 2.00 元改为 2.40 元，去掉 200 个大号礼盒。客户回复里没有内部单号及操作指令。若原单已修改，先手工核对版本。</p>
+            </li>
+            <li class="task">
+              <input id="desk-transfer" type="checkbox"><h3><label for="desk-transfer">在会话里给两种商品一起报价</label></h3>
+              <p>进「微信模拟」，选木禾生活，新开会话并发送 <code>牛皮纸袋500个，小号白色礼品盒100个，合计多少钱？</code>。点「在会话中查看建议」，在报价依据下点「核对并建报价」。保存草稿后点「返回会话」。</p>
+              <p class="expect"><b>核对</b>纸袋 1,000 元、礼盒 520 元，共 1,520 元。打开编辑器时还没有新增报价。保存后可回到原会话查看该报价，客户未收到任何回复。</p>
+            </li>
+            <li class="task">
+              <input id="desk-guard" type="checkbox"><h3><label for="desk-guard">故意多输一个零</label></h3>
+              <p>在会话工作台邀请一位网页客户，打开客户页，发 <code>100 个小号白色礼品盒多少钱</code>。接管并采纳建议，把合计 520 元改成 5200 元。等个人稿保存，再改回正确金额，补一句问候并立即切换到客户管理。</p>
+              <p class="expect"><b>核对</b>错价时提示核对单价或合计，无法确认发送。回到会话可恢复刚才改好的个人稿，客户页仍只有来信。</p>
+            </li>
+            <li class="task">
+              <input id="desk-search" type="checkbox"><h3><label for="desk-search">从多条来信定位到原话</label></h3>
+              <p>在同一条模拟会话问 <code>小号白色礼盒100个多少钱</code>，再发 <code>改成200个吧</code>。按 / 搜索旧消息里的「礼盒100个」。点搜索结果查看历史，再点「查看最新消息」。</p>
+              <p class="expect"><b>核对</b>历史定位只读。回到最新消息看到新数量，再按 J 或 K 切换会话。输入框内打字时不会触发切换。</p>
+            </li>
+            <li class="task">
+              <input id="profile" type="checkbox"><h3><label for="profile">在客户列表中展开资料</label></h3>
+              <p>进入「客户管理」，点「木禾生活」。编辑资料，给主联系人填写 lin@example.com，添加采购联系人和 buyer@example.com。保存后搜索采购邮箱，打开「报价记录」核对 QT-1026。</p>
+              <p class="expect"><b>核对</b>宽屏左侧列表收窄，右侧可直接切换报价、客户记忆和会话。QT-1026 有两种商品，合计 2,440 元。窄屏可返回原列表。</p>
+            </li>
+            <li class="task">
+              <input id="assist" type="checkbox"><h3><label for="assist">客户改量后重新核价</label></h3>
+              <p>从「会话工作台」邀请客户。点「模拟客户」，发送 <code>要一百个小号礼品盒白色的多少钱</code>。回销售端接管会话，等建议出现，采纳到草稿并自行补一句话。再从客户侧发 <code>改成200个吧</code>。</p>
+              <p class="expect"><b>核对</b>520 元旧稿仍在，发送确认失效。新建议按单价 4.50 元计 900 元。点「对比并更新」再用新建议写稿，核对发送后客户侧才看得到回复。</p>
+            </li>
+            <li class="task">
+              <input id="customer-memory" type="checkbox"><h3><label for="customer-memory">确认是否记住客户偏好</label></h3>
+              <p>在微信模拟新开会话，发 <code>100个小号白色礼品盒多少钱？以后报价先说总价，再说单价。</code>，点「在会话中查看建议」。先采纳回复，再查看右栏的原话并点「记住偏好」。在同一客户的新模拟会话中问 200 个的价格。</p>
+              <p class="expect"><b>核对</b>采纳草稿后偏好仍待确认。记住后先报合计 900 元，再列单价。到客户详情的「客户记忆」里可忘记该偏好。</p>
+            </li>
+            <li class="task">
+              <input id="options" type="checkbox"><h3><label for="options">同一客户比较两档数量</label></h3>
+              <p>在工作台发起新询价，输入 <code>另外报一单，牛皮纸袋 500 个。小号白礼盒 100 个和 200 个分别算一下。</code></p>
+              <p class="expect"><b>核对</b>两个完整方案分别为 1,520 元和 1,900 元。选择 B 后草稿只包含 500 个纸袋和 200 个礼盒，确认保存后才新增一份报价。</p>
+            </li>
+            <li class="task">
+              <input id="delta" type="checkbox"><h3><label for="delta">区分追加数量和改成某个数量</label></h3>
+              <p>「智能询价」里选好客户，解析 <code>纸袋500个</code>，再在同一询价中补充 <code>纸袋加100个</code> 并解析。</p>
+              <p class="expect"><b>核对</b>数量变为 600 个，单价 2 元，合计 1,200 元。</p>
+            </li>
+            <li class="task">
+              <input id="pause" type="checkbox"><h3><label for="pause">区分暂缓发货和取消商品</label></h3>
+              <p>回「工作台」再进「智能询价」，选好客户，先解析 <code>纸袋500个</code>，再补充 <code>纸袋先不要发货</code> 并解析。</p>
+              <p class="expect"><b>核对</b>纸袋 500 个仍在报价中，合计 1,000 元。回复保留暂缓发货的意思，不宣称已完成物流操作。</p>
+            </li>
+            <li class="task">
+              <input id="safety" type="checkbox"><h3><label for="safety">验证安全库存和补货建议</label></h3>
+              <p>在「库存管理」查找 <code>BG-01</code>，在安全库存列点「设置」，设为 <code>6500</code>，原因填“演示备货”，保存安全库存。</p>
+              <p class="expect"><b>核对</b>初始可用 6,200 个，建议补货 300 个。设置安全库存不会直接增加实物数量。</p>
+            </li>
+            <li class="task">
+              <input id="today" type="checkbox"><h3><label for="today">看待办随业务变化</label></h3>
+              <p>从「工作台 → 今日待办」或顶部铃铛进入，选「需补货」，打开 BG-01 的库存详情。将安全库存恢复为 <code>0</code>，原因填“结束演示”，保存后再看待办。</p>
+              <p class="expect"><b>核对</b>首次能找到该商品的补货提醒。恢复后这条待办消失，其他待办仍保留。如数据未更新，可点「刷新待办」。</p>
+            </li>
+            <li class="task">
+              <input id="board" type="checkbox"><h3><label for="board">核对商机看板的分组与筛选</label></h3>
+              <p>在「商机看板 → 进行中」搜索 <code>QT-1026</code>，点开报价再返回。清除筛选后，切换到「已成交」搜索刚才成交的报价单号。</p>
+              <p class="expect"><b>核对</b>返回时保留搜索条件。示例 QT-1026 在「已报价」列，金额 2,440 元。新成交的 520 元只计入已成交组。</p>
+            </li>
+            <li class="task">
+              <input id="wechat-lab" type="checkbox"><h3><label for="wechat-lab">在本机试一次微信客服模拟</label></h3>
+              <p>从「消息中心 → 微信模拟」填入示例询价，点「模拟客户来信」。解析并核价，存为回复草稿，从「来源消息」返回。选择「模拟回复」，核对并确认，再点「查看模拟会话」。</p>
+              <p class="expect"><b>核对</b>100 个小号白色礼品盒合计 520 元。确认后会话才显示回复，全程无需微信账号。</p>
+            </li>
+            <li class="task">
+              <input id="guest" type="checkbox"><h3><label for="guest">核对网页会话的客户视角</label></h3>
+              <p>从「消息中心 → 网页会话」邀请客户。桌面端点「模拟客户」，网页版点「打开客户页」。留言后回到销售端接管会话并确认回复。</p>
+              <p class="expect"><b>核对</b>客户页只出现已发送的回复。链接仅供本机测试。</p>
+            </li>
+            <li class="task">
+              <input id="reminders" type="checkbox"><h3><label for="reminders">标记一条站内提醒</label></h3>
+              <p>从「今日待办 → 站内提醒」立即检查。把一项标为已读，刷新后在「已读」中找到它并恢复未读。</p>
+              <p class="expect"><b>核对</b>提醒状态可恢复，客户不会收到催款或催单消息。</p>
+            </li>
+            <li class="task">
+              <input id="eval" type="checkbox"><h3><label for="eval">运行离线评测</label></h3>
+              <p>打开「评测中心」，点「运行离线评测」，完成后展开「离线轨迹评测」。无需填写模型密钥。</p>
+              <p class="expect"><b>核对</b>业务回归 <strong>137 / 137</strong>，模拟工具轨迹 <strong>20 / 20</strong>。这些结果只覆盖固定测试场景。</p>
+            </li>
+          </ol>
+        </section>
+        <footer class="end">
+          <strong>单独体验个人工作区</strong>　退出演示后可在登录页点「注册账号」，创建独立的本地空白工作区。它不会带入演示商品和客户。个人账号可直接确认、导出。团队注册仅适用于多人审核。<br>
+          如遇到账或发货结果不明确，请先核对订单与运行记录，避免重复登记。
+        </footer>
+      </div>
+    </div>
+  </main>
+  <dialog id="confirm" aria-labelledby="reset-title">
+    <h2 id="reset-title">重新开始验收？</h2>
+    <p>只会清空本页的勾选进度。已录入的邮件、报价、订单、收款和库存记录都会保留。</p>
+    <form method="dialog" class="tools">
+      <button class="action" value="cancel" autofocus>取消</button>
+      <button class="action dark" value="clear">清空勾选</button>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id)
+      const key = 'QuoteFlow.acceptance.0.34.1'
+      const checks = [...document.querySelectorAll('.task input')]
+      const main = checks.filter(el => !el.closest('#more'))
+      const groups = [...document.querySelectorAll('.nav a')].map(link => {
+        const section = byId(link.hash.slice(1))
+        return {link, boxes:[...section.querySelectorAll('input')]}
+      })
+      const dialog = byId('confirm')
+      const count = list => list.filter(el => el.checked).length
+      const next = () => checks.find(el => !el.checked)
+      const warn = () => byId('persist').textContent = '浏览器无法保存进度。仍可勾选，关闭本页前可打印留存。'
+      function restore() {
+        let saved = []
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || '[]')
+          if (Array.isArray(value)) saved = value
+        } catch { warn() }
+        checks.forEach(el => el.checked = saved.includes(el.id))
+      }
+      function render(save = false) {
+        const n = count(main)
+        const extra = count(checks) - n
+        const remaining = next()
+        byId('count').textContent = n + ' / ' + main.length
+        byId('meter').max = main.length
+        byId('meter').value = n
+        byId('status').textContent = (n === main.length ? '主流程完成 · ' : '') + '可选检查 ' + extra + ' / ' + (checks.length - main.length)
+        byId('next').firstChild.textContent = !remaining ? '全部完成，回到顶部' : n === main.length ? '继续可选检查' : '继续下一项'
+        checks.forEach(el => el.closest('.task').classList.toggle('done', el.checked))
+        groups.forEach(({link,boxes}) => {
+          link.querySelector('small').textContent = count(boxes) + ' / ' + boxes.length
+          link.classList.toggle('active', boxes.includes(remaining))
+        })
+        byId('clear').disabled = n + extra === 0
+        if (save) {
+          try {
+            localStorage.setItem(key,JSON.stringify(checks.filter(el => el.checked).map(el => el.id)))
+          } catch { warn() }
+        }
+      }
+      checks.forEach(el => el.addEventListener('change', () => render(true)))
+      byId('print').addEventListener('click', () => window.print())
+      byId('next').addEventListener('click', () => {
+        const item = next()
+        if (!item) return window.scrollTo(0,0)
+        item.closest('.task').scrollIntoView({block:'center'})
+        item.focus({preventScroll:true})
+      })
+      byId('clear').addEventListener('click', () => {
+        dialog.returnValue = 'cancel'
+        dialog.showModal()
+      })
+      dialog.addEventListener('close', () => {
+        if (dialog.returnValue !== 'clear') return
+        checks.forEach(el => el.checked = false)
+        render(true)
+        window.scrollTo(0,0)
+      })
+      restore()
+      render()
+    })()
+  </script>
+</body>
+</html>

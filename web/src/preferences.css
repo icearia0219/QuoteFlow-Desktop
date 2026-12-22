@@ -1,0 +1,235 @@
+.qf-prefs {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.qf-prefs button,
+.qf-prefs summary {
+  color: #3766a1;
+  font: inherit;
+  font-size: 13px;
+  background: none;
+  border: 0;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.qf-prefs button:disabled {
+  color: #8a8f98;
+  cursor: default;
+}
+.qf-prefs button:not(:disabled):hover,
+.qf-prefs summary:hover {
+  text-decoration: underline;
+}
+.qf-prefs small,
+.qf-pref span,
+.qf-pref details {
+  color: #666c74;
+  font-size: 13px;
+}
+.qf-prefs [role='alert'] {
+  color: #9f3f22;
+}
+.qf-pref {
+  padding: 11px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ededf0;
+}
+.qf-pref > div:first-child {
+  flex: 1;
+  min-width: min(100%, 195px);
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.qf-pref strong {
+  font-weight: 500;
+  color: #24262b;
+}
+.qf-pref details[open] {
+  flex-basis: 100%;
+}
+.qf-pref p {
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+.qf-pref span {
+  white-space: nowrap;
+}
+.qf-prefs .pref-actions,
+.qf-prefs .pref-create {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.qf-prefs .pref-create {
+  margin-top: 18px;
+}
+.qf-prefs .pref-create select {
+  width: auto;
+  max-width: 100%;
+}
+.qf-prefs .pref-actions button:not(:first-of-type) {
+  color: #626771;
+}
+.qf-pref .pref-origin {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+}
+.pref-origin a {
+  color: #295e9a;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 2px;
+}
+.pref-origin a:hover {
+  text-decoration: underline;
+}
+.qf-pref details small {
+  display: block;
+}
+.qf-prefs .pref-picker {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid #eceef1;
+}
+.pref-picker label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #737983;
+  border: 1px solid #dddfe4;
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+.pref-picker label:focus-within {
+  border-color: #92afd1;
+}
+.pref-picker label input {
+  font: inherit;
+  border: none;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  outline: 0;
+}
+.pref-picker .pref-options {
+  max-height: 264px;
+  overflow-y: auto;
+  margin: 8px 0;
+}
+.qf-prefs .pref-options button[aria-pressed] {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 9px 30px 9px 10px;
+  color: #212934;
+  border-radius: 8px;
+  text-align: left;
+  text-decoration: none;
+}
+.pref-options button[aria-pressed]:hover {
+  background: #f6f7f9;
+}
+.pref-options button[aria-pressed='true'] {
+  background: #eff5fd;
+}
+.pref-options button svg {
+  position: absolute;
+  right: 10px;
+  top: 15px;
+  color: #306398;
+}
+.qf-pref .pref-options span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: pre-wrap;
+  font-size: 14px;
+  color: inherit;
+}
+.qf-pref .pref-options [aria-pressed='true'] span {
+  display: block;
+}
+.pref-picker .pref-actions small {
+  flex: 1 0 min(100%, 220px);
+}
+.qf-prefs .pref-picker .pref-actions button:last-child:enabled {
+  color: #275f9c;
+  font-weight: 600;
+}
+.qf-prefs .pref-duration {
+  color: #444b54;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid #e1e3e7;
+  border-radius: 7px;
+  padding: 3px 5px;
+  background: white;
+}
+.qf-prefs .pref-compare {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.pref-compare > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 8px;
+  margin: 4px 0;
+}
+.qf-prefs .pref-evidence {
+  border: 1px solid #e4e6ea;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.qf-prefs .pref-evidence:last-child {
+  border-color: #d9e5f3;
+  background: #f8fafd;
+}
+.qf-prefs .pref-evidence > strong,
+.qf-prefs .pref-evidence > small {
+  display: block;
+}
+.qf-prefs .pref-evidence > div {
+  display: flex;
+  align-items: center;
+  gap: 2px 10px;
+  flex-wrap: wrap;
+}
+.qf-prefs .pref-evidence a {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  color: #295e9a;
+  gap: 2px;
+}
+.pref-evidence p {
+  max-height: 8em;
+  overflow: auto;
+  color: #464c55;
+  font-size: 14px;
+}
+.pref-replaced > .pref-evidence {
+  margin: 6px 0;
+}
+.pref-replaced[open] {
+  min-width: 0;
+}
+.qf-prefs.is-compact .pref-actions {
+  gap: 3px 10px;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QuoteFlow | 源码审计与评测</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{color:#252936;background:#fff;font:15px/1.85 system-ui,"Microsoft YaHei",sans-serif;margin:0}aside{position:fixed;left:0;top:0;bottom:0;width:256px;background:#f7f8fa;border-right:1px solid #e8eaf0;display:flex;flex-direction:column;padding:36px 20px;gap:22px}aside b{font-size:20px;letter-spacing:-.5px}aside i{color:white;background:#262936;border-radius:10px;padding:3px 9px;margin-right:9px;font-style:normal}aside small,.kicker{color:#677083;font:12px ui-monospace,Consolas;letter-spacing:1.2px}nav{overflow-y:auto}nav a{display:block;font-size:13px;padding:9px 8px;border-radius:7px;color:#474e60}nav a.sub{font-size:12px;padding:4px 8px 4px 23px;display:none}nav a.sub.open{display:block}nav a.on,nav a:hover{background:#e9ebf4;color:#323c93}a{text-decoration:none;color:#414eb0}aside footer{margin-top:auto;display:flex;gap:8px}button,select,input{padding:8px 12px;border:1px solid #daddE7;color:inherit;background:#fff;border-radius:8px;font-size:13px;font-family:inherit;max-width:100%;cursor:pointer}button:hover{background:#f3f5fa}main{margin-left:256px;padding:56px clamp(18px,5vw,82px) 112px;max-width:1260px}h1,h2,h3{line-height:1.4;letter-spacing:-.4px;scroll-margin-top:15px}h1{font-size:clamp(28px,3vw,43px);margin:16px 0 10px}h1+p{font-size:14px;color:#666e7d}h2{font-size:25px;border-top:1px solid #e5e7ef;padding-top:36px;margin:60px 0 24px}h3{margin:35px 0 20px;font-size:18px}p{margin:16px 0}blockquote{background:#f5f6fb;padding:14px 20px;border-left:3px solid #6672ab;margin:14px 0;border-radius:0 8px 8px 0}blockquote p{margin:0}code{background:#f3f4f8;color:#3a4772;border-radius:4px;padding:1px 4px;font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;background:#f3f4f8;padding:18px;border-radius:10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.7;margin-bottom:22px;table-layout:fixed;border:1px solid #e3e6ed;border-radius:10px;overflow:hidden}td,th{padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-weight:600;background:#f6f7fa}td{border-top:1px solid #e6e8ee}th:first-child{width:23%}th:nth-child(2){width:26%}.cap th:nth-child(2){width:15%}tr:hover{background:#fafbff}.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:#ebeffd;color:#344784}.partial{background:#fff1df;color:#904e1f}.missing{background:#f0f1f4;color:#616674}.lib{background:#f1ecfc;color:#694e8b}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.metrics div{border:1px solid #e2e5ef;padding:15px 20px;border-radius:12px;color:#5d6374;font-size:13px}.metrics b{font-size:27px;display:block;color:#262d48;font-variant-numeric:tabular-nums;letter-spacing:-1px}.metrics span{font-size:16px;color:#7e8391}.diagram{padding:24px 18px;background:#f7f8fc;border:1px solid #e3e6ed;border-radius:14px;display:flex;flex-direction:column;align-items:center;text-align:center}.row{width:100%;display:flex;gap:14px;justify-content:center}.node{display:flex;flex-direction:column;padding:12px;border:1px solid #dde1eb;border-radius:10px;background:white;flex:1;max-width:500px;font-size:14px}.node.key{background:#303958;color:white;border:0}.node.key small{color:#e0e6fc}.node small{color:#616d80;font-size:13px}.arrow{font-size:17px;color:#656e92;padding:4px 0}.arrow small{font-size:12px;margin-left:7px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}.filters small{color:#667085}.filters input{flex:1;cursor:text;min-width:170px}#samples{max-height:470px;overflow:auto;border:1px solid #e3e6ed;border-radius:10px}#samples th{position:sticky;top:0}#samples table{border:none;overflow:visible;margin:0}#samples td{white-space:pre-wrap}#samples td small{display:block;color:#65708a}
+@media(max-width:1050px){aside{position:static;width:auto;padding:16px 18px;gap:8px}nav{display:flex;overflow:auto;white-space:nowrap}nav a.sub.open,aside small,aside footer{display:none}main{margin:0 auto;padding:28px 18px}table{font-size:13px}th,td{padding:9px 8px}}
+@media(max-width:640px){.metrics{gap:6px}.metrics div{font-size:11px;padding:8px}.metrics b{font-size:20px}.metrics span{font-size:12px}.row{flex-direction:column;gap:7px}.node{max-width:100%}.diagram{padding:14px}.cap th:nth-child(2){width:22%}td,th{padding:7px 5px}.badge{padding:1px 3px}h2{font-size:20px}h3{font-size:17px}code{font-size:12px}}
+@media print{aside,.filters,#samples,#explore{display:none}main{margin:0;padding:0;max-width:none}body{font-size:10pt}h2,h3,thead{break-after:avoid}tr,blockquote,.diagram,.metrics{break-inside:avoid}table{font-size:9pt;overflow:visible}code{font-size:8.5pt}td,th{padding:6px}*{-webkit-print-color-adjust:exact}@page{size:A4;margin:16mm}}
+</style></head>
+<body><aside><b><i>Q</i>QuoteFlow</b><small>ENGINEERING REVIEW</small><nav></nav><footer><button onclick="window.print()">打印报告</button><button onclick="window.scrollTo(0,0)">回到顶部</button></footer></aside>
+<main><div class="kicker">AGENT SYSTEMS　 /　 2026.12</div><!--article--></main>
+<script type="application/json" id="data"><!--dataset--></script><script type="application/json" id="pairs"><!--paired--></script><script>
+const paired=JSON.parse(document.getElementById('pairs').textContent)
+const dataset=JSON.parse(document.getElementById('data').textContent),q=sel=>document.querySelector(sel)
+const all=sel=>[...document.querySelectorAll(sel)]
+const node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+const headings=all('h2'), nav=q('nav')
+const metrics=node('div','','metrics')
+for(const [label,summary] of [['业务结果',dataset],['模拟轨迹',dataset.trajectory],['故障注入 · 正确回退',{passed:dataset.trajectory.cases.filter(c=>c.ok&&c.status==='fallback').length,total:dataset.trajectory.cases.filter(c=>c.expected.startsWith('fallback')).length}]]){
+ const block=node('div',label),num=node('b',summary.passed);num.append(node('span',' / '+summary.total));block.append(num);metrics.append(block)
+}
+q('h1+p').after(metrics)
+const diagrams=[
+[[['React 工作台','询价 · 草稿 · 审核 · 运行记录']], 'HTTP / JSON 及 Excel 文件',
+[['Go 宿主 · Gin','身份、工作区、版本校验、连接配置与请求追踪',true]],'按业务动作路由',
+[['Agent Runtime','规则解析 ↔ 模型工具循环'],['报价与跟单','金额复算 · 状态机 · 审核'],['独立评测','规则用例 · 模型响应回放']], '工作区连同待补记轨迹保存，完整记录单独归档',
+[['业务快照及账号簿','JSON 或 PostgreSQL'],['运行记录','按日 JSONL 或 PostgreSQL']]],
+[[['询价消息与在编草稿','校验成员、客户、商品和版本']], '同客快照与候选动作',
+[['本地路径','中文规则生成候选，未配置模型时直接使用'],['模型路径','精简上下文 → 查询 → 观察 ↺ 最多五轮']], '独立提案校验，失败时回退本地',
+[['Go 核价与风控','日期证据 · 阶梯价 · 数量 · 库存 · 交期',true]],'同一份经核对的报价',
+[['销售内部','待确认、让利、历史依据、技术轨迹'],['客户建议','商品、单价、总价与必要追问']], '保留可恢复的解析结果，销售决定是否保存正式草稿',
+[['人工业务流程','草稿 → 提交 → 审核或退回 → 导出与跟进']]]]
+all('pre:has(.language-text)').forEach((pre,i)=>{
+ const el=node('div','','diagram')
+ for(const line of diagrams[i]){
+  if(typeof line==='string'){const a=node('div','↓','arrow');a.append(node('small',line));el.append(a);continue}
+  const row=node('div','','row');for(const [name,sub,key] of line){const item=node('div','',key?'node key':'node');item.append(node('b',name),node('small',sub));row.append(item)}el.append(row)
+ }
+ pre.replaceWith(el)
+})
+const caps=all('table').filter(t=>t.rows[0].cells[1].textContent==='状态')
+const labels={'已实现':'','部分实现':'partial','依赖实现':'lib','未实现':'missing'}
+for(const t of caps){t.className='cap';for(const row of t.tBodies[0].rows){const cell=row.cells[1],v=cell.textContent;cell.replaceChildren(node('span',v,'badge '+labels[v]))}}
+const controls=node('div','','filters'),choice=node('select'),kw=node('input'),note=node('small')
+for(const name of ['所有状态',...Object.keys(labels)])choice.append(node('option',name))
+choice.ariaLabel='按实现状态过滤';kw.placeholder='查找能力、路径或函数';kw.ariaLabel='筛选能力'
+controls.append(choice,kw,note);headings[3].nextElementSibling.after(controls)
+function filter(){
+ let n=0
+ for(const t of caps){let show=false;for(const row of t.tBodies[0].rows){row.hidden=!!((choice.selectedIndex&&row.cells[1].textContent!==choice.value)||!row.textContent.toLowerCase().includes(kw.value.trim().toLowerCase()));if(!row.hidden){show=true;n++}} t.hidden=t.previousElementSibling.hidden=!show}
+ note.textContent='匹配 '+n+' 项'
+}
+choice.onchange=kw.oninput=filter;filter()
+const title=node('h3','交互查看本次用例');title.id='explore'
+const fields=node('div','','filters'),suite=node('select'),search=node('input'),amount=node('small'),samples=node('div')
+samples.id='samples';suite.ariaLabel='评测类型';search.ariaLabel='筛选用例';search.placeholder='输入场景、工具名或错误码'
+for(const opt of ['模拟轨迹','业务结果','规则与模拟模型对照'])suite.append(node('option',opt))
+fields.append(suite,search,amount);headings[4].after(title,fields,samples)
+function draw(){
+ const compare=suite.selectedIndex===2
+ const t=node('table'),a=t.createTHead().insertRow();for(const col of (compare?['合成询价','本地规则','模拟模型辅助']:['用例','期望','实际与工具路径']))a.append(node('th',col))
+ const body=t.createTBody()
+ for(const c of [dataset.trajectory,dataset,paired][suite.selectedIndex].cases){
+  if(!JSON.stringify(c).toLowerCase().includes(search.value.trim().toLowerCase()))continue
+  const row=body.insertRow(),h=row.insertCell();h.textContent=c.name||c.input
+  if(compare){
+   h.append(node('small',c.syntheticInput))
+   for(const side of [c.local,c.assisted]){
+    const cell=row.insertCell(), f=side.facts,t=side.trace
+    cell.textContent=(side.businessOK?'✓ ':'× ')+(side===c.local?'规则':side.proposalAccepted?'采纳提案':'回退 · '+(t.code||t.status))
+    cell.append(node('small',[f.sku && f.sku+' × '+f.qty,f.items && '¥'+(f.totalFen/100).toFixed(2),f.pending&&'待确认',f.warning&&'风险提示',f.awaitCustomer&&'等客户联系',f.followUp].filter(Boolean).join(' · ')))
+    const tools=t.spans.filter(s=>s.kind==='tool').map(s=>s.name+(s.status!=='success'?' ×':''))
+    if(tools.length)cell.append(node('small',tools.join(' → ')))
+   }
+   continue
+  }
+  if(c.group)h.prepend(node('small',c.group))
+  row.insertCell().textContent=c.expected
+  const last=row.insertCell();last.textContent=(c.ok?'✓ ':'× ')+c.actual
+  if(c.tools)last.append(node('small',c.tools.join(' → ')||'未进入工具调用'))
+ }
+ amount.textContent=body.rows.length+' 条';samples.replaceChildren(t);samples.scrollTop=0
+}
+suite.onchange=search.oninput=draw;draw()
+let current
+const sections=all('h2,h3')
+for(const h of sections){const a=node('a',h.textContent,h.tagName==='H3'?'sub':'');a.href='#'+h.id;nav.append(a)}
+function active(){
+ const h=sections.filter(h=>!h.hidden&&h.getBoundingClientRect().top<105).at(-1)||headings[0]
+ if(current===h)return;current=h;let open=false
+ for(const [i,a] of [...nav.children].entries()){const cur=sections[i];if(cur.tagName==='H2') open=cur===headings.filter(g=>g===h||g.compareDocumentPosition(h)&4).at(-1)
+ a.classList.toggle('open',open);a.classList.toggle('on',cur===h);a.hidden=cur.hidden}
+}
+document.addEventListener('scroll',active,{passive:true});active()
+</script></body></html>

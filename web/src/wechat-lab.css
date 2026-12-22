@@ -1,0 +1,86 @@
+.wechat-lab {
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.wechat-lab-top,
+.wechat-lab-input {
+  padding: 18px 22px;
+}
+.wechat-lab-top,
+.wechat-lab-input .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wechat-lab-top p,
+.wechat-lab-thread > p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #626266;
+}
+.wechat-lab-top select {
+  width: min(100%, 245px);
+}
+.wechat-lab-thread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+  min-height: 108px;
+  max-height: min(36vh, 330px);
+  overflow: auto;
+  padding: 18px 22px;
+}
+.wechat-lab-thread > p {
+  text-align: center;
+  align-self: center;
+}
+.wechat-lab-thread > div {
+  display: grid;
+  justify-self: start;
+  gap: 6px;
+  max-width: 86%;
+}
+.wechat-lab-thread a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 10px 13px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 2px 12px 12px;
+}
+.wechat-lab-thread svg {
+  color: var(--muted);
+}
+.wechat-lab-thread > .wechat-lab-answer {
+  justify-self: end;
+  justify-items: end;
+}
+.wechat-lab-answer a {
+  background: #ededf0;
+  border-radius: 12px 2px 12px 12px;
+}
+.wechat-lab-thread a:hover {
+  border-color: #b9b9bd;
+}
+.wechat-lab-input .actions {
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .wechat-lab-top,
+  .wechat-lab-thread,
+  .wechat-lab-input {
+    padding: 15px;
+  }
+  .wechat-lab-top select {
+    width: 100%;
+  }
+}

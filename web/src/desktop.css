@@ -1,0 +1,85 @@
+.desktop-shell body {
+  padding-top: 38px;
+}
+.desktop-shell .sidebar {
+  top: 38px;
+}
+.desktop-shell .sidebar .brand {
+  display: none;
+}
+.desktop-shell .qf-auth {
+  min-height: calc(100svh - 38px);
+}
+.desktop-shell .sidebar nav {
+  padding-top: 4px;
+}
+.desktop-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 152px 0 15px;
+  padding-right: calc(100vw - env(titlebar-area-width, calc(100vw - 144px)) + 10px);
+  gap: 8px;
+  background: #fafafa;
+  border-bottom: 1px solid #ececee;
+  z-index: 90;
+  -webkit-app-region: drag;
+  user-select: none;
+  font-size: 12px;
+  color: #4a4b50;
+}
+.desktop-bar strong {
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: -0.25px;
+  color: #28282a;
+}
+.desktop-bar button {
+  -webkit-app-region: no-drag;
+  height: 26px;
+  min-width: 28px;
+  border-radius: 5px;
+}
+.desktop-bar button:disabled {
+  opacity: 0.32;
+}
+.desktop-bar button:not(:disabled):hover {
+  background: #e9e9eb;
+}
+.desk-nav {
+  display: flex;
+  gap: 2px;
+  margin-left: 14px;
+}
+.desk-host {
+  margin-left: auto;
+  padding: 0 8px;
+  gap: 6px;
+}
+.desktop-about {
+  display: grid;
+  gap: 18px;
+}
+.desktop-about > div:first-child {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.desktop-about small {
+  display: block;
+  margin-top: 3px;
+}
+.desktop-about > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media print {
+  .desktop-shell body {
+    padding-top: 0;
+  }
+  .desktop-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,43 @@
+.price-review {
+  margin-top: 18px;
+  padding: 13px 0;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.price-review header,
+.price-review-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+}
+.price-review header small {
+  margin-left: auto;
+  color: #69696c;
+}
+.price-review-item {
+  margin-top: 9px;
+}
+.price-review-item + .price-review-item {
+  border-top: 1px dashed var(--line);
+  padding-top: 9px;
+}
+.price-review-row {
+  justify-content: space-between;
+}
+.price-review time,
+.price-review-source {
+  font-size: 12px;
+  color: #69696c;
+}
+.price-review-item p {
+  margin: 2px 0;
+  color: #515154;
+}
+.price-review-source b,
+.price-review strong {
+  color: var(--ink);
+}

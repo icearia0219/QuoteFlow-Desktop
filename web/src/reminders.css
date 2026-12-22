@@ -1,0 +1,143 @@
+.qfr-center {
+  font-variant-numeric: tabular-nums;
+}
+.qfr-entry b {
+  color: #313137;
+  background: #efeff1;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.qfr-runtime,
+.qfr-pending,
+.qfr-meta,
+.qfr-filters,
+.qfr-when,
+.qfr-copy > a {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.qfr-runtime,
+.qfr-pending,
+.qfr-meta,
+.qfr-hint,
+.qfr-when time {
+  font-size: 12px;
+  color: #696970;
+}
+.qfr-runtime {
+  justify-content: space-between;
+}
+.qfr-pending {
+  color: #84531c;
+  margin-top: 10px;
+}
+.qfr-filters {
+  margin: 16px 0 10px;
+  gap: 5px;
+}
+.qfr-filters button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  color: #64646a;
+}
+.qfr-filters button[aria-pressed='true'],
+.qfr-filters button:hover {
+  background: #f2f2f4;
+  color: var(--ink);
+}
+.qfr-filters button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.qfr-quiet-filter {
+  font-size: 13px;
+  margin-left: auto;
+}
+.qfr-copy > a small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.qfr-list {
+  margin: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.qfr-item {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.qfr-when {
+  align-self: start;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.qfr-alert,
+.qfr-when .qfr-alert {
+  color: #a3462b;
+}
+.qfr-copy {
+  overflow-wrap: anywhere;
+}
+.qfr-copy > a {
+  display: inline-flex;
+  gap: 7px;
+  font-weight: 600;
+}
+.qfr-copy > a:hover {
+  text-decoration: underline;
+}
+.qfr-internal {
+  color: #8a571d;
+  margin-left: 10px;
+  font-size: 12px;
+}
+.qfr-copy p {
+  font-size: 13px;
+  margin: 3px 0 4px;
+  color: #505054;
+}
+.qfr-meta .link {
+  font-size: 12px;
+  color: #64646b;
+}
+.qfr-item .actions {
+  gap: 16px;
+}
+.qfr-item .actions button {
+  font-size: 13px;
+}
+.qfr-item .actions .btn {
+  min-height: 33px;
+  padding-inline: 11px;
+}
+@media (max-width: 920px) {
+  .qfr-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 16px 0;
+  }
+  .qfr-when {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .qfr-item .actions {
+    gap: 8px 18px;
+  }
+  .qfr-center .heading {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .qfr-center .heading .btn {
+    padding-inline: 9px;
+  }
+}

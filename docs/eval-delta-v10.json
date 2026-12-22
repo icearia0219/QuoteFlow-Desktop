@@ -1,0 +1,92 @@
+{
+  "suite": "quote-2026-12-14-v10",
+  "baseline": "v0.9.0 runtime with the same 137 fixtures",
+  "provider": "local",
+  "before": 127,
+  "after": 137,
+  "total": 137,
+  "trajectoryTotal": 20,
+  "trajectoryPassed": 20,
+  "changedOutcomes": [
+    {
+      "input": "纸袋500个 → 纸袋加100个",
+      "expected": "在原有 500 个基础上追加 100 个",
+      "before": "好的，牛皮纸袋改为 100 个，单价 3.00 元，合计 300 元。（草稿 ¥300.00）",
+      "after": "好的，牛皮纸袋改为 600 个，单价 2.00 元，合计 1200 元。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋500个 → 纸袋减50个",
+      "expected": "减少至 450 个并重算阶梯价",
+      "before": "好的，牛皮纸袋改为 50 个，单价 3.00 元，合计 150 元。（草稿 ¥150.00）",
+      "after": "好的，牛皮纸袋改为 450 个，单价 2.40 元，合计 1080 元。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋500个 → 纸袋先不要发货",
+      "expected": "保留报价，只确认暂缓发货意向",
+      "before": "好的，牛皮纸袋这次先不做。（草稿 ¥0.00）",
+      "after": "好的，您希望暂缓发货，我先和仓库核实一下。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋500个 → 不是要取消纸袋",
+      "expected": "否定取消时保留原单",
+      "before": "好的，牛皮纸袋这次先不做。（草稿 ¥0.00）",
+      "after": "好的，牛皮纸袋按原来的数量保留。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋500个 → 纸袋不要再加100个",
+      "expected": "否定追加，保留原来的 500 个",
+      "before": "好的，牛皮纸袋改为 600 个，单价 2.00 元，合计 1200 元。（草稿 ¥1200.00）",
+      "after": "好的，牛皮纸袋按原来的数量保留。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "白色礼盒100个，不是大号，是小号",
+      "expected": "选择更正后的小号，不取大号",
+      "before": "您好，100 个大号白色礼品盒，单价 8.50 元，合计 850 元。（草稿 ¥850.00）",
+      "after": "您好，100 个小号白色礼品盒，单价 5.20 元，合计 520 元。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "小号礼盒100个，纸袋500个 → 小号礼盒换成大号200个",
+      "expected": "将礼盒更换为大号，纸袋不变",
+      "before": "好的，小号白色礼品盒改为 200 个。小号白色礼品盒，每个 4.50 元，共 900 元。500 个牛皮纸袋，每个 2.00 元，共 1000 元。合计 1900 元。（草稿 ¥1900.00）",
+      "after": "好的，小号白色礼品盒换成 200 个大号白色礼品盒。大号白色礼品盒，每个 7.20 元，共 1440 元。500 个牛皮纸袋，每个 2.00 元，共 1000 元。合计 2440 元。",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋两到三百个，什么价",
+      "expected": "区间不能当作确定数量",
+      "before": "您好，300 个牛皮纸袋，单价 2.40 元，合计 720 元。（草稿 ¥720.00）",
+      "after": "您好，请问牛皮纸袋需要多少个？",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "小号礼盒一个多少钱",
+      "expected": "单价询问未提供采购数量",
+      "before": "您好，1 个小号白色礼品盒，单价 5.20 元，合计 5.20 元。（草稿 ¥5.20）",
+      "after": "您好，请问小号白色礼品盒需要多少个？",
+      "passBefore": false,
+      "passAfter": true
+    },
+    {
+      "input": "纸袋500个 → 纸袋不是500个，是600个",
+      "expected": "按更正后的数量重新核价",
+      "before": "您好，方便发一下具体款式或产品图片吗？（草稿 ¥1000.00）",
+      "after": "好的，牛皮纸袋改为 600 个，单价 2.00 元，合计 1200 元。",
+      "passBefore": false,
+      "passAfter": true
+    }
+  ]
+}

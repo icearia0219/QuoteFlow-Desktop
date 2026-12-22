@@ -1,0 +1,232 @@
+.ar-page {
+  container-type: inline-size;
+}
+.ar-page,
+.ar-edit {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ar-page small,
+.ar-edit small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #747477;
+}
+.ar-scope,
+.ar-responsible {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.ar-scope {
+  margin-bottom: 16px;
+}
+.ar-totals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 22px;
+}
+.ar-totals button {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #6b6b6f;
+  font-size: 13px;
+  text-align: left;
+}
+.ar-totals button:hover {
+  background: #f3f3f4;
+}
+.ar-totals button[aria-pressed='true'] {
+  background: white;
+  border-color: #dbdbdd;
+  color: #252529;
+  box-shadow: 0 1px 2px #18181c06;
+}
+.ar-totals strong {
+  max-width: 100%;
+  font-size: clamp(16px, 2.05cqi, 23px);
+  font-weight: 610;
+  color: var(--ink);
+  letter-spacing: -0.35px;
+}
+.ar-table {
+  border-spacing: 0;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  table-layout: fixed;
+}
+.ar-table :is(td, th) {
+  border-top: 1px solid var(--line);
+  padding: 16px 10px;
+}
+.ar-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: #66666a;
+  background: #fafafa;
+  padding-block: 10px;
+}
+.ar-table :is(td, th):first-child {
+  padding-left: 22px;
+  width: 23%;
+}
+.ar-table :is(td, th):nth-child(2) {
+  width: 14%;
+}
+.ar-table :is(td, th):nth-child(3) {
+  text-align: right;
+  padding-right: 22px;
+  width: 18%;
+}
+.ar-table :is(td, th):nth-child(4) {
+  width: 14%;
+}
+.ar-table :is(td, th):last-child {
+  padding-right: 22px;
+  text-align: right;
+}
+.ar-table small {
+  margin-top: 4px;
+}
+.ar-table a:hover,
+.ar-table .link:hover {
+  text-decoration: underline;
+}
+.ar-table tr[data-status='已逾期'] td:nth-child(2) > span {
+  color: #a73e2e;
+}
+.ar-table tr[data-status='今日应收'] td:nth-child(2) > span {
+  color: #97510f;
+}
+.ar-table .actions {
+  justify-content: flex-end;
+  gap: 7px 14px;
+}
+.ar-table .link {
+  white-space: nowrap;
+  min-height: 24px;
+}
+.ar-page .toolbar .field {
+  max-width: min(290px, 100%);
+}
+.ar-edit {
+  display: grid;
+  gap: 17px;
+  font-size: 13px;
+}
+.ar-edit > * {
+  min-width: 0;
+}
+.ar-context,
+.ar-message {
+  background: #f7f7f8;
+  border-radius: 9px;
+  padding: 14px 16px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.ar-context small {
+  margin-top: 5px;
+}
+.ar-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+}
+.ar-dates ~ small {
+  margin-top: -8px;
+}
+.ar-edit :is(.ar-hold, .ar-responsible label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ar-edit input[type='checkbox'] {
+  accent-color: #232327;
+  margin: 0;
+}
+.ar-edit .actions {
+  justify-content: flex-end;
+}
+@container (max-width:920px) {
+  .ar-table .actions {
+    gap: 6px 10px;
+    justify-content: flex-end;
+  }
+  .ar-table .link svg {
+    display: none;
+  }
+}
+@container (max-width:760px) {
+  .ar-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ar-totals button {
+    padding: 10px 12px;
+  }
+  .ar-totals button:first-child {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ar-table,
+  .ar-table tbody {
+    display: block;
+  }
+  .ar-table thead {
+    display: none;
+  }
+  .ar-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px;
+    border-top: 1px solid var(--line);
+  }
+  .ar-table tr td:nth-child(n) {
+    padding: 0;
+    border: 0;
+    width: auto;
+  }
+  .ar-table td:nth-child(2) {
+    text-align: right;
+  }
+  .ar-table td:nth-child(3) {
+    grid-area: 2/2;
+  }
+  .ar-table td:nth-child(4)::before {
+    content: '跟进人　';
+    color: #747477;
+    font-size: 12px;
+  }
+  .ar-table td:last-child {
+    grid-column: 1/-1;
+  }
+  .ar-table .actions {
+    justify-content: flex-start;
+    gap: 6px 18px;
+  }
+  .ar-page .toolbar {
+    padding: 16px;
+  }
+  .ar-page .toolbar .field {
+    width: 100%;
+    max-width: 100%;
+  }
+}

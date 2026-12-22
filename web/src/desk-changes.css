@@ -1,0 +1,68 @@
+.desk-facts .desk-changes {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.desk-changes .desk-between {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.desk-facts .desk-changes h2 {
+  margin: 0;
+}
+.desk-changes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.desk-changes li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.desk-changes li + li {
+  margin-top: 10px;
+}
+.desk-changes li > div {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+  color: #454a51;
+  font-size: 13px;
+}
+.desk-changes ul + details {
+  margin-top: 15px;
+}
+.desk-changes summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+  font-weight: 500;
+}
+.desk-changes summary svg {
+  margin-left: auto;
+  color: #636873;
+}
+.desk-changes details[open] svg {
+  transform: rotate(180deg);
+}
+.desk-changes details a {
+  margin-top: 9px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+}
+.desk-changes details a span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-changes summary svg {
+    transition: transform 140ms ease-out;
+  }
+}

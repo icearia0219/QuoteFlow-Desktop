@@ -1,0 +1,21 @@
+{
+  "name": "quoteflow-desktop",
+  "productName": "QuoteFlow",
+  "private": true,
+  "version": "0.34.1",
+  "description": "QuoteFlow 智能报价跟单",
+  "author": "QuoteFlow",
+  "main": "out/main.js",
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "start": "npm run compile && electron .",
+    "dist": "npm run compile && electron-builder --win dir --x64 --publish never",
+    "test": "npm run compile && node --test test/*.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "~5.9.3"
+  }
+}

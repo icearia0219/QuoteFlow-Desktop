@@ -1,0 +1,24 @@
+.personal-backup .personal-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.personal-backup .personal-fields label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+.personal-backup .actions {
+  flex-wrap: wrap;
+}
+.personal-backup p {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.personal-backup form {
+  border-top: 1px solid #e6e6e8;
+  margin-top: 14px;
+  padding-top: 6px;
+}

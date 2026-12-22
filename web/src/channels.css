@@ -1,0 +1,231 @@
+.channels {
+  max-width: 1024px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.channels .warning {
+  margin-bottom: 16px;
+}
+.channels-team {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 13px 22px;
+  font-size: 13px;
+}
+.channels-team > span,
+.channels-team button {
+  flex-shrink: 0;
+  color: #656568;
+}
+.channels-team svg {
+  width: 15px;
+  height: 15px;
+}
+.channels-note {
+  padding: 0 22px 17px;
+  font-size: 13px;
+  color: #646467;
+}
+.channels-row {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 24px;
+  padding: 22px;
+  border-top: 1px solid var(--line);
+}
+.channels-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.channels-stats {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.channels-info h2 span {
+  font-size: 12px;
+  font-weight: 450;
+  color: #656568;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.channels-info p,
+.channels-guide,
+.channels-empty p {
+  font-size: 13px;
+  color: #68686c;
+}
+.channels-guide {
+  grid-column: 1 / -1;
+}
+.channels-guide summary,
+.channels-review summary {
+  width: fit-content;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.channels-guide p {
+  margin-top: 8px;
+}
+.channels-guide dl {
+  background: var(--soft);
+  margin: 12px 0 0;
+  padding: 6px 15px;
+  border-radius: 9px;
+}
+.channels-guide dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 8px;
+}
+.channels-guide dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.channels-guide dt {
+  font-family: Consolas, monospace;
+  color: var(--ink);
+  flex: 0 1 243px;
+}
+.channels-guide dd {
+  margin: 0;
+}
+.channels-queue {
+  margin-top: 30px;
+}
+.channels-queue h2 {
+  margin-bottom: 12px;
+}
+.channels-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 44px 18px;
+  text-align: center;
+}
+.channels-empty svg,
+.channels-item > svg {
+  color: var(--muted);
+}
+.channels-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  width: 100%;
+  padding: 17px 22px;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+.channels-item + .channels-item {
+  border-top: 1px solid var(--line);
+}
+.channels-item:first-child {
+  border-radius: 13px 13px 0 0;
+}
+.channels-item:last-child {
+  border-bottom-right-radius: 13px;
+  border-bottom-left-radius: 13px;
+}
+.channels-item:hover:not(:disabled) {
+  background: var(--soft);
+}
+.channels-preview {
+  display: grid;
+  gap: 5px;
+  line-height: 1.5;
+}
+.channels-preview > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.channels-preview > span {
+  color: #56565a;
+  font-size: 13px;
+}
+.channels-review {
+  overflow-wrap: anywhere;
+}
+.pop .channels-review label {
+  margin: 0;
+}
+.channels-source,
+.channels-original {
+  background: var(--soft);
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: grid;
+  font-size: 13px;
+  gap: 5px;
+  line-height: 1.55;
+  max-height: 25vh;
+  overflow: auto;
+}
+.channels-original {
+  white-space: pre-wrap;
+}
+.channels-review details,
+.channels-review label + small {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.65;
+  color: #68686c;
+}
+.channels-review .actions {
+  justify-content: space-between;
+}
+.channels-review .inline {
+  font-size: 13px;
+}
+.channels-review .warning,
+.channels-review p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .channels-team {
+    padding: 10px 15px;
+  }
+  .channels-note {
+    padding: 0 15px 15px;
+  }
+  .channels-row,
+  .channels-item {
+    padding: 16px 15px;
+    gap: 8px;
+  }
+  .channels-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .channels-info {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+  .channels-guide {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  .channels-guide summary {
+    line-height: 37px;
+  }
+  .channels-row > button {
+    grid-area: 2 / 2;
+    align-self: start;
+    z-index: 1;
+  }
+  .channels-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .channels-item > small {
+    grid-row: 2;
+  }
+  .channels-item > svg {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}

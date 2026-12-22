@@ -1,0 +1,327 @@
+.orders,
+.order-picker,
+.order-dialog {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.orders {
+  container-type: inline-size;
+}
+.orders small,
+.order-dialog small,
+.order-picker small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #727275;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.order-picker .search {
+  margin: 17px 0;
+  width: 100%;
+  max-width: 440px;
+}
+.order-picker .search input {
+  min-width: 0;
+}
+.order-option,
+.order-context,
+.order-item,
+.order-receipt,
+.order-reserve > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.order-option,
+.order-receipt,
+.order-item,
+.order-event,
+.order-reserve > div {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.order-option {
+  width: 100%;
+  text-align: left;
+}
+.order-option > span:first-child {
+  flex: 1;
+}
+.order-option > span + span,
+.order-receipt > div + div,
+.order-item > div + div,
+.order-reserve > div span + span {
+  text-align: right;
+}
+.order-option > span + span {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.order-option:hover,
+.order-table tbody tr:hover {
+  background: #fafafa;
+}
+.order-option svg,
+.order-table svg {
+  color: #818184;
+  flex: none;
+}
+.order-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.order-summary strong {
+  display: block;
+  font-size: clamp(18px, 2.2cqi, 24px);
+  letter-spacing: -0.45px;
+  margin-top: 5px;
+}
+.order-table {
+  font-size: 13px;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+}
+.order-table :is(td, th) {
+  padding: 15px 10px;
+  border-top: 1px solid var(--line);
+}
+.order-table :is(td, th):first-child {
+  padding-left: 22px;
+  width: 30%;
+}
+.order-table :is(td, th):last-child {
+  padding-right: 22px;
+}
+.order-table :is(td, th):nth-child(4),
+.order-table :is(td, th):nth-child(5) {
+  text-align: right;
+}
+.order-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: #66666a;
+  background: #fafafa;
+  padding-block: 10px;
+}
+.order-table tbody tr {
+  cursor: pointer;
+}
+.order-stage {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.order-stage i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bc843f;
+}
+.order-stage[data-status='shipped'] i {
+  background: #6672a7;
+}
+.order-stage[data-status='completed'] i {
+  background: #424246;
+}
+.order-stage[data-status='cancelled'] i {
+  background: #bdbdc2;
+}
+.order-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(255px, 1fr);
+  gap: 17px;
+  align-items: start;
+  margin-top: 17px;
+}
+.order-detail section > .sub + div {
+  margin-top: 14px;
+}
+.order-detail .run-link {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.order-receipt .run-link {
+  margin-left: auto;
+}
+.order-receipt > div,
+.order-item > div {
+  flex: 1;
+}
+.order-detail .run-link:hover,
+.order-dialog .link:hover {
+  text-decoration: underline;
+}
+.order-detail .panel > div:last-child:not(.empty) {
+  padding-bottom: 0;
+}
+.order-overview p {
+  background: #f7f7f8;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.order-context {
+  flex-wrap: wrap;
+}
+.order-event p {
+  margin-top: 8px;
+}
+.order-dialog fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.order-dialog .order-context {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+}
+.order-dialog .order-context strong {
+  font-size: 17px;
+}
+.order-dialog .order-terms {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.pop .order-dialog .order-terms label {
+  display: flex;
+  flex: 1 0 max-content;
+  align-items: center;
+  margin: 0;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e7;
+  cursor: pointer;
+}
+.order-dialog .order-terms label:has(:checked) {
+  border-color: #323234;
+  color: #17171a;
+}
+.order-dialog :is([type='radio'], [type='checkbox']) {
+  accent-color: #28282b;
+  margin: 0;
+}
+.order-dialog h3 {
+  margin: 18px 0 10px;
+}
+.pop .order-dialog p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.pop .order-dialog .order-problem {
+  color: #993d1f;
+}
+.order-dialog .inline {
+  font-size: 13px;
+  gap: 8px;
+}
+.order-reserve {
+  max-height: min(200px, 28vh);
+  overflow: auto;
+}
+.order-reserve > div {
+  padding: 10px 2px;
+}
+.order-fill {
+  margin-top: -6px;
+}
+.order-dialog .btn {
+  white-space: normal;
+}
+@container (max-width: 760px) {
+  .order-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .order-table,
+  .order-table tbody,
+  .order-table td {
+    display: block;
+  }
+  .order-table thead,
+  .order-table tr td:last-child {
+    display: none;
+  }
+  .order-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .order-table tr td,
+  .order-table tr td:first-child,
+  .order-table tr td[data-label] {
+    padding: 0;
+    width: 100%;
+    border: 0;
+    text-align: left;
+  }
+  .order-table tr td:first-child {
+    grid-column: 1/-1;
+  }
+  .order-table tr td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    color: #727275;
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+}
+@container (max-width: 480px) {
+  .orders .pad,
+  .orders .toolbar,
+  .orders .paging {
+    padding: 15px;
+  }
+  .orders :is(.actions, .paging) {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .orders .btn {
+    padding-inline: 10px;
+  }
+  .order-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .order-summary > div:first-child {
+    grid-column: 1/-1;
+  }
+  .order-receipt,
+  .order-item {
+    display: grid;
+    gap: 8px;
+  }
+  .order-item > div + div,
+  .order-receipt > div + div {
+    text-align: left;
+  }
+  .order-receipt .run-link {
+    margin-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .order-option,
+  .order-reserve > div {
+    gap: 8px;
+  }
+  .order-option > svg {
+    display: none;
+  }
+}

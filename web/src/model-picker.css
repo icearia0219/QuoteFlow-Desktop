@@ -1,0 +1,94 @@
+.qf-model-picker,
+.qf-model-picker .qf-select {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.qf-model-picker {
+  gap: 2px;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #585b61;
+  font-weight: 450;
+}
+.qf-model-picker .qf-select {
+  position: relative;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px 7px;
+  max-width: min(230px, 40vw);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.qf-model-picker .qf-select:hover {
+  background: #f1f2f4;
+  color: #191a1c;
+}
+.qf-model-picker .qf-select:focus-within {
+  outline: 2px solid #9ebff4;
+}
+.qf-model-picker .qf-select:has(select:disabled) {
+  opacity: 0.65;
+}
+.qf-model-picker .qf-select svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: inherit;
+  stroke-width: 1.6;
+}
+.qf-model-picker .qf-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 168px;
+}
+.qf-model-picker .qf-select select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 14px;
+}
+.qf-model-picker .qf-effort {
+  flex-shrink: 0;
+}
+.model-strip {
+  margin: 3px 0;
+}
+.prompttools:has(.qf-model-picker) {
+  flex-wrap: wrap;
+}
+.prompttools .qf-model-picker {
+  margin-left: auto;
+}
+.model-connect-pop > p {
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.pop:has(.model-connect-pop) {
+  width: min(680px, 94vw);
+}
+.model-connect-pop .qfm {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .qf-model-picker .qf-select {
+    gap: 3px;
+    padding: 5px;
+  }
+  .qf-model-picker .qf-select span {
+    max-width: 117px;
+  }
+  .prompttools .qf-model-picker {
+    margin-left: 0;
+  }
+  .qf-model-picker .qf-select svg:first-child {
+    display: none;
+  }
+}

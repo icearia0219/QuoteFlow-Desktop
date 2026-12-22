@@ -1,0 +1,34 @@
+appId: com.quoteflow.desktop
+productName: QuoteFlow
+directories:
+  output: dist
+electronDist: node_modules/electron/dist
+asar: true
+npmRebuild: false
+files:
+  - out/main.js
+  - out/host.js
+  - out/preload.js
+  - out/policy.js
+  - assets/**
+extraFiles:
+  - from: ../LICENSE
+    to: LICENSE.txt
+  - from: ../docs/ThirdPartyNotices.txt
+    to: ThirdPartyNotices.txt
+extraResources:
+  - from: runtime
+    to: runtime
+    filter:
+      - quoteflow-runtime.exe
+      - web/dist/**
+win:
+  icon: assets/quoteflow.ico
+  target: dir
+  signExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  artifactName: QuoteFlow-Setup-${version}-x64.exe

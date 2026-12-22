@@ -1,0 +1,243 @@
+.inbox-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 31%) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  min-height: min(620px, 75vh);
+  background: white;
+}
+.inbox-list {
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  max-height: max(560px, calc(100dvh - 215px));
+  min-width: 0;
+}
+.inbox-filter {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.inbox-filter label,
+.inbox-filter div,
+.inbox-item div,
+.inbox-body header,
+.inbox-body footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inbox-filter label {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+.inbox-filter input {
+  background: none;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  font-size: 13px;
+}
+.inbox-filter div {
+  gap: 3px;
+  margin-top: 12px;
+  justify-content: space-between;
+}
+.inbox-filter button {
+  border-radius: 6px;
+  padding: 6px 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.inbox-filter button[aria-pressed='true'],
+.inbox-filter button:hover {
+  background: #efeff0;
+  color: var(--accent);
+}
+.inbox-item {
+  display: block;
+  padding: 16px 19px;
+  border-bottom: 1px solid var(--line);
+}
+.inbox-item div,
+.inbox-body header,
+.inbox-body footer {
+  justify-content: space-between;
+}
+.inbox-item small {
+  white-space: nowrap;
+}
+.inbox-item p,
+.inbox-related,
+.inbox-item strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inbox-item p {
+  font-size: 13px;
+  color: #56565a;
+  margin: 6px 0;
+}
+.inbox-item:hover {
+  background: var(--soft);
+}
+.inbox-item[aria-current='page'] {
+  background: #f3f3f4;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.inbox-list > .sub {
+  text-align: center;
+  margin: 28px 0;
+}
+.inbox-reading {
+  min-width: 0;
+  padding: 26px clamp(20px, 2.4vw, 42px);
+}
+.inbox-body {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 860px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.inbox-body header h2 {
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+.inbox-body header button {
+  flex-shrink: 0;
+}
+.inbox-text {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 300px;
+  font-size: 15px;
+  line-height: 1.8;
+  padding: 15px 19px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.inbox-body section .inbox-text {
+  margin: 10px 0;
+}
+.inbox-origin {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--line);
+}
+.inbox-origin .field {
+  width: min(100%, 270px);
+  min-width: 0;
+}
+.inbox-origin .link {
+  justify-self: start;
+  white-space: normal;
+}
+.inbox-body footer,
+.inbox-body details,
+.inbox-form details {
+  font-size: 12px;
+  color: #737376;
+  flex-wrap: wrap;
+}
+.inbox-compose {
+  display: grid;
+  gap: 12px;
+}
+.inbox-compose label {
+  font-size: 13px;
+}
+.inbox-compose textarea,
+.inbox-form textarea {
+  line-height: 1.7;
+  resize: vertical;
+  min-height: 108px;
+}
+.inbox-related {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inbox-empty {
+  min-height: 350px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  text-align: center;
+  color: #747477;
+}
+.inbox-empty h2 {
+  color: var(--accent);
+}
+.inbox-empty p {
+  font-size: 13px;
+}
+.inbox-back.link {
+  display: none;
+}
+.inbox-form {
+  overflow-wrap: anywhere;
+}
+.inbox-form .field {
+  width: 100%;
+}
+.inbox-form details input {
+  margin: 8px 0;
+}
+@media (max-width: 800px) {
+  .inbox-layout {
+    display: block;
+    min-height: 0;
+  }
+  .inbox-reading {
+    padding: 18px;
+  }
+  .inbox-back.link {
+    display: inline-flex;
+    margin-bottom: 14px;
+  }
+  .inbox-list {
+    max-height: none;
+    border: none;
+  }
+  .inbox-picked .inbox-list,
+  .inbox-layout:not(.inbox-picked) .inbox-reading {
+    display: none;
+  }
+  .inbox-body {
+    gap: 15px;
+  }
+  .inbox-origin .field {
+    width: 100%;
+  }
+  .inbox-filter div {
+    justify-content: flex-start;
+    gap: 7px;
+  }
+  .inbox-body header h2 {
+    font-size: 17px;
+  }
+}
+@media (max-height: 940px) {
+  .sidebar nav a {
+    padding-block: 9px;
+    margin: 2px 0;
+  }
+  .sidebar h5 {
+    margin-top: 18px;
+  }
+  .sidebar nav {
+    padding-bottom: 8px;
+  }
+}
