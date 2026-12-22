@@ -101,3 +101,12 @@ The Windows launchers use separate JSON files for demo and business data. For Po
 Run `go test -tags=nomsgpack ./...`, `go vet -tags=nomsgpack ./...` and, after the Windows build, `node web/customer-regression.mjs` and `node web/smoke.mjs`, then `node web/trace-regression.mjs` with Chrome installed. Run `go run ./cmd/qfcompare` to compare local rules with eight scripted fixtures. [Sample comparison](docs/comparison-v4.json). Scripted output cannot measure external model quality. The optional live comparison on the evaluation page requires an enabled session key and explicit confirmation for up to eight synthetic inputs. Live requests may incur fees. The running service checks in-app reminders every minute. It does not automatically contact customers. Inventory movements cover receipts, counts, reservations, cancellations and dispatch. The receivables view tracks separate deposit and balance deadlines.
 
 </details>
+
+## Issues and pull requests are welcome
+
+**What makes a quote easy to get wrong?** A customer asks for yesterday’s price, but you sent two different quotes for the same item yesterday. What should QuoteFlow do?
+
+- [Open an issue](https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?template=change.md) with a fictional quote, the customer’s request, what happened and what you expected. Setup problems and feature requests are welcome too.
+- [Submit a pull request](https://github.com/icearia0219/QuoteFlow-Desktop/compare). A good first contribution is a [quote revision test](internal/agent/reply_test.go) or a clearer step in the [user guide](docs/Usage.md). See the [contribution guide](CONTRIBUTING.md) for setup and checks.
+
+Keep real customer messages, mail credentials, API keys and workspace backups private. If QuoteFlow helps you, consider starring the repository.

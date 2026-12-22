@@ -69,6 +69,15 @@ flowchart TD
 
 [渠道矩阵](docs/Channels.md) · [工作区邮件联调](docs/Workspace-mail.md) · [邮箱绑定](docs/ConnectMail.md) · [部署及备份](docs/Deployment.md) · [功能与发布边界](docs/Release-readiness.md)
 
-## 许可与贡献
+## 许可
 
-项目自有代码采用 [MIT 许可证](LICENSE)。第三方组件和素材请查看[声明全文](docs/ThirdPartyNotices.txt)与[素材清单](docs/Assets.md)。标志和图标可用[几何源文件](docs/Brand.md)复现。需要不含旧提交和历史附件的版本时，请按[源码包说明](docs/Source-snapshot.md)导出并核对摘要。提交变更前请阅读[贡献指南](CONTRIBUTING.md)。
+项目自有代码采用 [MIT 许可证](LICENSE)。第三方组件和素材请查看[声明全文](docs/ThirdPartyNotices.txt)与[素材清单](docs/Assets.md)。标志和图标可用[几何源文件](docs/Brand.md)复现。需要不含旧提交和历史附件的版本时，请按[源码包说明](docs/Source-snapshot.md)导出并核对摘要。
+
+## 欢迎提 Issue 和 PR
+
+**哪句话最容易让你报错价？** 比如，客户说“还是按昨天的价”，但昨天同一款纸袋发过两版报价。你希望 QuoteFlow 怎么处理？
+
+- [提 Issue](https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?template=change.md)　用虚构的商品和金额，写下原报价、客户怎么说、实际结果和你的预期。遇到安装问题或有功能建议也欢迎反馈。
+- [提交 PR](https://github.com/icearia0219/QuoteFlow-Desktop/compare)　第一次贡献可以从[补一条改价测试](internal/agent/reply_test.go)或改进[使用手册](docs/Usage.md)开始。开发和验证步骤见[贡献指南](CONTRIBUTING.md)。
+
+请勿公开真实客户聊天、邮箱授权码、API 密钥或工作区备份。如果 QuoteFlow 对你有帮助，欢迎给项目点个 Star。
