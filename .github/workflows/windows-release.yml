@@ -1,0 +1,110 @@
+name: Build Windows release draft
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing release version without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-draft-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_REPO: ${{ github.repository }}
+      GOTOOLCHAIN: local
+      npm_config_ignore_scripts: "true"
+      npm_config_fund: "false"
+      npm_config_audit: "false"
+    steps:
+      - name: Require an existing empty draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
+          $draft = gh release view "v$env:VERSION" --json isDraft,assets,tagName | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$draft.isDraft -or $draft.assets.Count -or $draft.tagName -cne "v$env:VERSION") {
+            throw 'Expected an empty draft for this version'
+          }
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build only a tag from main
+        run: |
+          $tag = "refs/tags/v$env:VERSION"
+          git merge-base --is-ancestor $tag HEAD
+          if ($LASTEXITCODE) { throw 'Tag must already exist on main' }
+          git checkout --detach $tag
+          if ($LASTEXITCODE -or ((Get-Content desktop/package.json -Raw | ConvertFrom-Json).version -cne $env:VERSION)) {
+            throw 'Incorrect tag or manifest version'
+          }
+          git rev-parse HEAD
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify source and build tagged application
+        run: |
+          node scripts/source-snapshot.mjs
+          if ($LASTEXITCODE) { throw 'Snapshot failed' }
+          node scripts/source-snapshot.mjs --check
+          if ($LASTEXITCODE) { throw 'Source verification failed' }
+          ./build-desktop.ps1
+      - name: Verify installer files and run the packaged desktop
+        run: |
+          $installer = "release/QuoteFlow-Setup-$env:VERSION-x64.exe"
+          $portable = "release/QuoteFlow-Desktop-$env:VERSION-x64.zip"
+          $test = Join-Path $env:RUNNER_TEMP 'payload'
+          7z e -y -bso0 "-o$test" $installer '$PLUGINSDIR\app-64.7z'
+          if ($LASTEXITCODE) { throw 'Installer extraction failed' }
+          7z x -y -bso0 "-o$test/app" "$test/app-64.7z"
+          if ($LASTEXITCODE) { throw 'App extraction failed' }
+          $bundle = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $portable).Path)
+          try {
+            $files = @($bundle.Entries | Where-Object Name)
+            if ($files.Count -ne (Get-ChildItem -File -Recurse -Force "$test/app").Count) { throw 'Unexpected payload' }
+            foreach ($f in $files) {
+              $stream = $f.Open()
+              try { $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+              finally { $stream.Dispose() }
+              if ((Get-FileHash -LiteralPath (Join-Path "$test/app" $f.FullName)).Hash -ne $hash) { throw $f.FullName }
+            }
+            Write-Host "Matched $($files.Count) installer files"
+          } finally { $bundle.Dispose() }
+          $metadata = go version -m "$test/app/resources/runtime/quoteflow-runtime.exe"
+          if ($LASTEXITCODE -or ($metadata -match '\bvcs[.=]')) { throw 'Unexpected VCS metadata' }
+          $env:QF_DESKTOP_EXE = Join-Path $test 'app/QuoteFlow.exe'
+          node desktop/smoke.cjs
+          if ($LASTEXITCODE) { throw 'Desktop verification failed' }
+      - name: Attach only verified files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $draft = gh release view "v$env:VERSION" --json isDraft,assets | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$draft.isDraft -or $draft.assets.Count) { throw 'Draft changed during build' }
+          $files = @("QuoteFlow-Desktop-$env:VERSION-x64.zip", "QuoteFlow-Setup-$env:VERSION-x64.exe", "QuoteFlow-Source-$env:VERSION.zip")
+          Set-Location release
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -ne ((Get-Content -LiteralPath "$file.sha256" -Raw) -split '\s+')[0]) { throw "Changed artifact $file" }
+            "$hash  $file"
+          }
+          $lines | Set-Content -LiteralPath SHA256SUMS.txt -Encoding ascii
+          $lines | Write-Output
+          gh release upload "v$env:VERSION" @files SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw 'Asset upload failed' }
