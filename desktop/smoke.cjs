@@ -12,6 +12,10 @@ const { setTimeout: delay } = require('node:timers/promises')
 const { chromium } = require('../web/node_modules/playwright-core')
 
 const exe = process.env.QF_DESKTOP_EXE
+// A hosted runner starts with an empty module cache in the test profile.
+// Allow time for CIM initialization, independent of the child exit deadline.
+const hostedWindows = process.env.GITHUB_ACTIONS === 'true' && process.env.RUNNER_OS === 'Windows'
+const powershell = hostedWindows ? 'pwsh.exe' : 'powershell.exe'
 const shots = process.env.QF_DESKTOP_SHOTS
 const version = require('./package.json').version
 const username = 'desktop.sales'
@@ -58,14 +62,14 @@ function runtimePID(parent) {
   assert(Number.isSafeInteger(parent) && parent > 0)
   const filter = 'ParentProcessId=' + parent + " AND Name='quoteflow-runtime.exe'"
   const result = execFileSync(
-    'powershell.exe',
+    powershell,
     [
       '-NoProfile',
       '-NonInteractive',
       '-Command',
       '(Get-CimInstance Win32_Process -Filter "' + filter + '").ProcessId',
     ],
-    { windowsHide: true, encoding: 'utf8', timeout: 10000 },
+    { windowsHide: true, encoding: 'utf8', timeout: hostedWindows ? 60000 : 10000 },
   )
   assert.match(result.trim(), /^[1-9]\d*$/, 'Expected one child runtime for this Electron process')
   return Number(result.trim())
@@ -97,7 +101,7 @@ function interruptOwnedRuntime(profile, parent, runtime) {
     $child.Kill()
     if (-not $child.WaitForExit(5000)) { throw "Test runtime did not exit" }
   `
-  execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+  execFileSync(powershell, ['-NoProfile', '-NonInteractive', '-Command', script], {
     env: {
       ...isolatedEnvironment(profile),
       QF_PROFILE: profile,
@@ -108,7 +112,7 @@ function interruptOwnedRuntime(profile, parent, runtime) {
       QF_RUNNER: String(process.pid),
     },
     windowsHide: true,
-    timeout: 15000,
+    timeout: hostedWindows ? 90000 : 15000,
   })
 }
 

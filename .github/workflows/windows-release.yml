@@ -89,6 +89,10 @@ jobs:
           $metadata = go version -m "$test/app/resources/runtime/quoteflow-runtime.exe"
           if ($LASTEXITCODE -or ($metadata -match '\bvcs[.=]')) { throw 'Unexpected VCS metadata' }
           $env:QF_DESKTOP_EXE = Join-Path $test 'app/QuoteFlow.exe'
+          # Test already-built, immutable tag binaries with the runner harness
+          # from this workflow's commit. It is never included in the package.
+          git restore --source=$env:GITHUB_SHA --worktree -- desktop/smoke.cjs
+          if ($LASTEXITCODE) { throw 'Missing packaging test' }
           node desktop/smoke.cjs
           if ($LASTEXITCODE) { throw 'Desktop verification failed' }
       - name: Attach only verified files to the draft
