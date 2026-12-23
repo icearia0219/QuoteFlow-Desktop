@@ -6,13 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>Download for Windows</strong></a> · <a href="https://icearia0219.github.io/quoteflow/?lang=en">67-second demo</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="README.md">简体中文</a>
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>Download for Windows</strong></a> · <a href="https://icearia0219.github.io/quoteflow/?lang=en">48-second demo</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="README.md">简体中文</a>
 </p>
 
-![QuoteFlow sales pipeline with quote stages, amounts and follow-up dates](docs/QuoteFlow-workspace.png)
+[![The agent turns three chat messages into a quote of ¥520 for 100 small white gift boxes. Watch the full recording with English subtitles.](docs/QuoteFlow-agent.gif)](https://icearia0219.github.io/quoteflow/?lang=en)
+
+<p align="center">The buyer doubles the quantity just before you hit send. <a href="https://icearia0219.github.io/quoteflow/?lang=en">See how QuoteFlow blocks the outdated quote →</a></p>
 
 <p align="center">
-  <a href="docs/示例报价单.xlsx">Sample Excel quote</a> · <a href="docs/Demo-0.34.md">Demo walkthrough</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT</a>
+  <a href="docs/QuoteFlow-workspace.png">Sales pipeline</a> · <a href="docs/示例报价单.xlsx">Sample Excel quote</a> · <a href="docs/Demo-0.34.md">Demo walkthrough</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT</a>
 </p>
 
 ## From inquiry to payment

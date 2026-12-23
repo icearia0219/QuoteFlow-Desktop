@@ -1,6 +1,6 @@
 # QuoteFlow 使用手册
 
-[项目首页](../README.md) · [67 秒案例](Demo-0.34.md) · [邮箱验证](Mail-check.md) · [升级验证](Upgrade.md)
+[项目首页](../README.md) · [48 秒实录与订单练习](Demo-0.34.md) · [邮箱验证](Mail-check.md) · [升级验证](Upgrade.md)
 
 所有命令都从项目根目录运行。
 

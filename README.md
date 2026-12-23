@@ -6,13 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="https://icearia0219.github.io/quoteflow/">67 秒演示</a>　·　<a href="https://icearia0219.github.io/note.html?id=quoteflow-start">图文上手</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="README.en.md">English</a>
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="https://icearia0219.github.io/quoteflow/">48 秒操作实录</a>　·　<a href="https://icearia0219.github.io/note.html?id=quoteflow-start">图文上手</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="README.en.md">English</a>
 </p>
 
-![QuoteFlow 商机看板，按报价进度查看客户、在谈金额和下次跟进日期](docs/QuoteFlow-workspace.png)
+[![三条来信合并为一笔询价，Agent 为 100 个小号白色礼盒核价 520 元。点击观看 48 秒实录](docs/QuoteFlow-agent.gif)](https://icearia0219.github.io/quoteflow/)
+
+<p align="center">客户临时把 100 个改成 200 个，原来的报价还会发出去吗？<a href="https://icearia0219.github.io/quoteflow/">看 Agent 如何拦下旧报价 →</a></p>
 
 <p align="center">
-  <a href="#快速体验">快速体验</a>　·　<a href="docs/示例报价单.xlsx">Excel 样单</a>　·　<a href="docs/Usage.md">使用手册</a>　·　<a href="CHANGELOG.md">版本记录</a>　·　<a href="LICENSE">MIT</a>
+  <a href="#快速体验">快速体验</a>　·　<a href="docs/QuoteFlow-workspace.png">商机看板</a>　·　<a href="docs/示例报价单.xlsx">Excel 样单</a>　·　<a href="docs/Usage.md">使用手册</a>　·　<a href="CHANGELOG.md">版本记录</a>　·　<a href="LICENSE">MIT</a>
 </p>
 
 ## 从智能报价到订单回款
@@ -24,7 +26,7 @@ QuoteFlow 是一款本地优先的开源 CRM，适合做批发和定制业务的
 | [![来信、商品明细与回复草稿](docs/Inbox-0.34.png)](docs/Inbox-0.34.png) | [![客户修改数量后的报价差异](docs/Revision-0.34.png)](docs/Revision-0.34.png) | [![发货记录和两笔收款](docs/Order-0.34.png)](docs/Order-0.34.png) |
 | 对照来信核对多件商品的规格、数量和单价，编辑回复草稿。 | 比较两版差异，按新数量重算阶梯价。确认后导出 Excel 或打印。 | 转单时预占库存，发货时扣减。分别登记定金和尾款，查看未收余额。 |
 
-[查看这笔订单的完整演示和时间轴](docs/Demo-0.34.md)
+[跟着图例走一遍，从 2,440 元的初次报价到 720 元的订单结清](docs/Demo-0.34.md#订单练习)
 
 - **客户管理**　联系人、邮箱和历史报价放在同一份[客户档案](docs/工作台与客户管理-0.18.md)里。客户偏好由你确认后才会复用，可以回到原消息，也可以撤销。
 - **历史报价**　客户说「还按昨天的价」，系统按客户、商品和日期核对已发出的报价。如果同一天报过两个不同的价格，系统会提示你核实。
