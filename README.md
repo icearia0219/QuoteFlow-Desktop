@@ -1,7 +1,7 @@
 <h1 align="center"><img src="web/public/logo.svg" width="38" height="38" align="center" alt=""> QuoteFlow</h1>
 
 <p align="center">
-  <strong>开源 AI 报价与跟单助手，把客户询价变成 Excel 报价单，跟进订单直到收齐尾款。</strong><br>
+  <strong>AI 报价与销售跟单助手，把客户询价变成 Excel 报价单，跟进订单直到收齐尾款。</strong><br>
   Local-first sales CRM for Windows · 本地核价无需 API Key
 </p>
 
@@ -15,9 +15,9 @@
   <a href="#快速体验">快速体验</a>　·　<a href="docs/示例报价单.xlsx">Excel 样单</a>　·　<a href="docs/Usage.md">使用手册</a>　·　<a href="CHANGELOG.md">版本记录</a>　·　<a href="LICENSE">MIT</a>
 </p>
 
-## 从客户询价到订单回款
+## 从智能报价到订单回款
 
-今天该联系哪位客户？哪份报价还没确认？做批发或定制生意，同时谈着好几笔订单时，打开商机看板就能看清进度。点进一笔报价，还能回看客户原话，核对每次改动。
+QuoteFlow 是一款本地优先的开源 CRM，适合做批发和定制业务的销售。打开商机看板，就能看到今天该联系哪位客户、哪份报价还在等确认。点进一笔报价，还能回看客户原话，核对每次改动。
 
 | ① 会话工作台 | ② 报价版本 | ③ 订单与收款 |
 | :--- | :--- | :--- |
