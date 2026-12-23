@@ -14,6 +14,7 @@ try {
     $files = @(& "$PSScriptRoot/scripts/notices-web-files.ps1")
     $reviewed = @(
       'LICENSE','docs/Assets.md','docs/ThirdPartyNotices.txt','docs/QuoteFlow-demo-0.34.mp4',
+      'docs/QuoteFlow-workspace.png',
       'docs/Showcase-0.34.png','docs/Demo-0.34.md','docs/Upgrade.md','docs/Usage.md','docs/Mail-check.md',
       'docs/Inbox-0.34.png','docs/Revision-0.34.png','docs/Order-0.34.png','docs/Workspace-mail.md',
       'docs/sample-inquiry.eml','docs/sample-reply.eml'

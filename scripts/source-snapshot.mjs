@@ -22,6 +22,7 @@ const pins = new Map(
     'docs/Revision-0.34.png': 'bc525388afbd0e74f88b6eb2e116e910526d5b10ce519c7e7cc8797ea720f2b4',
     'docs/Order-0.34.png': '4487cd1b779c5b865aedabb0c08a6ca92c01dd343f2e22b32624cc34076967f9',
     'docs/QuoteFlow-demo-0.34.mp4': 'd6f72098e1ba0dae6c1e1d84dd34e17c0ddc7479d92619fdbff215b70d72f2f1',
+    'docs/QuoteFlow-workspace.png': 'c86391b7b79f27b2286d84ed9c0d26b272eb3d01acda2ce2f0b37e978f14ab38',
     'docs/Showcase-0.34.png': '7d8c66c537649c4d3a481154abd0c86253f3441c938438db406136a8d49bd20f',
     'docs/sample-inquiry.eml': 'd74fbb9a07a64bb246660582f023b28689985c990e107b4942122874b089a7c2',
     'docs/sample-reply.eml': 'c0e770271a070891377f6f783b277d9a6ddbe8b26b9eb2d0f4698d6e0b33a1ab',

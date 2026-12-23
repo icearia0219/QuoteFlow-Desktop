@@ -19,6 +19,7 @@
   'docs/ThirdPartyNotices.txt'
   'docs/QuoteFlow-demo-0.34.mp4'
   'docs/Showcase-0.34.png'
+  'docs/QuoteFlow-workspace.png'
   'docs/Demo-0.34.md'
   'docs/Upgrade.md'
   'docs/Usage.md'

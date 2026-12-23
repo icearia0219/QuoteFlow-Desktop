@@ -1,32 +1,47 @@
-# QuoteFlow · Quotes and follow-ups
+<h1 align="center"><img src="web/public/logo.svg" width="38" height="38" align="center" alt=""> QuoteFlow</h1>
 
-[Download for Windows](https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest)　·　[中文](README.md)　·　[Quick start](#quick-start)　·　[Architecture](#architecture)　·　[Changelog](CHANGELOG.md)　·　[MIT](LICENSE)
+<p align="center">
+  <strong>A local-first sales CRM for Windows with an AI quoting assistant.</strong><br>
+  Turn a customer message into an Excel quote and track the order through final payment.
+</p>
 
-Turn a customer’s message into a quote, compare revisions and track the order through the final payment. QuoteFlow runs on a Windows desktop or in a local browser. The interface and examples are in Chinese. Quoting works offline without an API key.
+<p align="center">
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>Download for Windows</strong></a> · <a href="docs/QuoteFlow-demo-0.34.mp4">67-second demo</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="README.md">简体中文</a>
+</p>
 
-[![Watch the 67-second local demo](docs/Showcase-0.34.png)](docs/QuoteFlow-demo-0.34.mp4)
+![QuoteFlow sales pipeline with quote stages, amounts and follow-up dates](docs/QuoteFlow-workspace.png)
 
-[Watch or download the video](docs/QuoteFlow-demo-0.34.mp4) · [Walkthrough and price breakdown](docs/Demo-0.34.md) · [Sample spreadsheet](docs/示例报价单.xlsx)
+<p align="center">
+  <a href="docs/示例报价单.xlsx">Sample Excel quote</a> · <a href="docs/Demo-0.34.md">Demo walkthrough</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT</a>
+</p>
 
-## What happens when the customer changes their mind?
+## From inquiry to payment
 
-The first quote covers 500 paper bags and 200 gift boxes for CNY 2,440. The customer drops the boxes and asks for just 300 bags. The smaller quantity changes the unit price from CNY 2.00 to 2.40. The revised total is **CNY 720**. After a deposit of CNY 216, the balance is **CNY 504**.
+The sales pipeline shows which quotes need approval and which customers are due for a follow-up. Open a quote to review the original request and see what changed. **The interface and sample data are in Chinese.** Local pricing works offline without an API key.
 
-| Task | Where to check |
-| --- | --- |
-| Understand the change | The [conversation workspace](docs/工作台与报价衔接-0.19.md) keeps the source message next to the draft, product lines and revision differences. |
-| Recall a preference | [Customer records](docs/工作台与客户管理-0.18.md) hold contacts and email addresses. Confirm a preference before reusing it, review its source or revoke it. |
-| Authorize a quote | Personal accounts confirm their own quotes. Teams require another authorized reviewer. Accepting a suggestion writes a draft. Sending is a separate action. |
-| Fulfil an order | Reserve stock, record verified receipts and deduct stock on dispatch. Staff verify payment manually. |
-| Investigate a result | Check the trace for tool calls, timing and fallbacks. [137 business cases](docs/eval-delta-v10.json) and [20 scripted trajectories](docs/eval-personal-0.21.json) document historical offline checks, including cases used during tuning. |
+| 1. Review an inquiry | 2. Compare quotes | 3. Track payment |
+| :--- | :--- | :--- |
+| [![Customer request and draft reply](docs/Inbox-0.34.png)](docs/Inbox-0.34.png) | [![Quote revision with quantity changes](docs/Revision-0.34.png)](docs/Revision-0.34.png) | [![Shipment and two receipts](docs/Order-0.34.png)](docs/Order-0.34.png) |
+| Check items, quantities and prices against the message. Edit the draft reply. | Check changes to quantity tiers and totals. Confirm, then print or export to Excel. | Reserve stock, record dispatch and log verified deposits and balance payments. |
+
+- **Customer records.** Keep contacts, email addresses and past quotes together. Confirm a preference before reusing it, follow it back to the source message or revoke it.
+- **Price history.** When a buyer asks for yesterday’s price, QuoteFlow checks sent quotes for the same customer and item. Conflicting prices require a manual decision.
+- **Human review.** Personal users confirm their own quotes. Teams require a second authorized reviewer. Accepting an AI suggestion fills a draft. Sending requires separate confirmation.
+- **Follow-ups.** Review outstanding replies, shipments and receivables in one agenda. Reminders stay inside the app.
 
 ## Quick start
 
-On Windows x64, download the desktop build from [Releases](https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest) and verify the SHA-256 checksum before opening it. The first release is unsigned. Choose **进入演示工作区** to try it with sample records, or **注册账号** to start a separate workspace.
+**Windows x64 · v0.34.1**　[Installer](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/QuoteFlow-Setup-0.34.1-x64.exe) · [Portable ZIP](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/QuoteFlow-Desktop-0.34.1-x64.zip) · [SHA-256 checksums](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/SHA256SUMS.txt)
+
+This build is unsigned. Verify the checksum before opening it. For the portable edition, extract the entire ZIP before launching `QuoteFlow.exe`. You can try the demo without signing up or configuring a mailbox or model.
+
+1. Select **进入演示工作区**. Open **会话工作台 → 录入来信** and choose the sample customer **木禾生活**.
+2. Paste `要一百个小号礼品盒白色的多少钱` (a request for 100 small white gift boxes). Save it, then choose **解析并核价** in **消息中心**.
+3. Check the **CNY 520** total against the demo catalog. Try changing the quantity and saving a revision. Choose **注册账号** for a separate personal workspace.
 
 ### Run from source
 
-From a clean shell with Go 1.25+, Node.js 24 and npm, run the following commands in the repository root.
+From the repository root, with Go 1.25+, Node.js 24 and npm installed, run the following commands.
 
 ```sh
 npm ci --prefix web
@@ -34,7 +49,7 @@ npm run build --prefix web
 go run -tags=nomsgpack .
 ```
 
-Open the [local demo](http://127.0.0.1:8787) and select the demo workspace. Use **会话工作台 → 录入来信** to enter a request for 木禾生活, such as “要一百个小号礼品盒白色的多少钱”. Save it and select **解析并核价** in the inbox. The sample catalog totals CNY 520. No model credentials or messaging account are needed. Manual entries do not connect to personal WeChat or send replies. See the [contribution guide](CONTRIBUTING.md) and [release checklist](docs/Release-readiness.md) in Chinese.
+Open the [local workspace](http://127.0.0.1:8787) and follow the demo steps above. Press Ctrl+C to stop the server. Saved records remain in `data/`. See the [contribution guide](CONTRIBUTING.md) and [release checklist](docs/Release-readiness.md) in Chinese.
 
 ## Architecture
 
@@ -52,6 +67,8 @@ flowchart TD
 ```
 
 The [desktop host](desktop/src/host.ts) manages the local server. Both editions use the [same business API](main.go) with separate default data directories. The [agent](internal/agent) proposes changes. [Go domain code](internal/domain) validates prices in integer cents. External models may receive customer text and product information when enabled.
+
+The AI agent can use local rules or an optional provider such as OpenAI, Anthropic Claude or DeepSeek. Trace IDs connect tool calls, elapsed time and fallback reasons. [137 business cases](docs/eval-delta-v10.json) and [20 scripted trajectories](docs/eval-personal-0.21.json) document historical offline tests. These include tuning examples and do not measure live model accuracy. [Engineering notes in Chinese](https://icearia0219.github.io/notes.html?series=quoteflow)
 
 ## Channels and release scope
 
@@ -104,7 +121,7 @@ Run `go test -tags=nomsgpack ./...`, `go vet -tags=nomsgpack ./...` and, after t
 
 ## Issues and pull requests are welcome
 
-**What makes a quote easy to get wrong?** A customer asks for yesterday’s price, but you sent two different quotes for the same item yesterday. What should QuoteFlow do?
+**Which part of quoting or following up takes the most time for you?** Share your workflow and what would make it easier.
 
 - [Open an issue](https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?template=change.md) with a fictional quote, the customer’s request, what happened and what you expected. Setup problems and feature requests are welcome too.
 - [Submit a pull request](https://github.com/icearia0219/QuoteFlow-Desktop/compare). A good first contribution is a [quote revision test](internal/agent/reply_test.go) or a clearer step in the [user guide](docs/Usage.md). See the [contribution guide](CONTRIBUTING.md) for setup and checks.

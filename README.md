@@ -1,34 +1,49 @@
-# QuoteFlow · 智能报价跟单
+<h1 align="center"><img src="web/public/logo.svg" width="38" height="38" align="center" alt=""> QuoteFlow</h1>
 
-[下载 Windows 版](https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest)　·　[English](README.en.md)　·　[快速体验](#快速体验)　·　[系统架构](#系统架构)　·　[使用手册](docs/Usage.md)　·　[版本记录](CHANGELOG.md)　·　[MIT](LICENSE)
+<p align="center">
+  <strong>开源 AI 报价与跟单助手，把客户询价变成 Excel 报价单，跟进订单直到收齐尾款。</strong><br>
+  Local-first sales CRM for Windows · 本地核价无需 API Key
+</p>
 
-**给经常在聊天里改数量、查旧价、追尾款的销售。** QuoteFlow 把客户原话、报价版本和收款记录连在一起。可以在 Windows 桌面或本机浏览器里使用，离线核价无需模型密钥。
+<p align="center">
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="docs/QuoteFlow-demo-0.34.mp4">67 秒演示</a>　·　<a href="https://icearia0219.github.io/note.html?id=quoteflow-start">图文上手</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="README.en.md">English</a>
+</p>
 
-[![播放 67 秒演示，从客户询价到收齐尾款](docs/Showcase-0.34.png)](docs/QuoteFlow-demo-0.34.mp4)
+![QuoteFlow 商机看板，按报价进度查看客户、在谈金额和下次跟进日期](docs/QuoteFlow-workspace.png)
 
-[观看或下载 67 秒演示](docs/QuoteFlow-demo-0.34.mp4)　·　[按时间查看操作与验算](docs/Demo-0.34.md)　·　[示例报价单](docs/示例报价单.xlsx)
+<p align="center">
+  <a href="#快速体验">快速体验</a>　·　<a href="docs/示例报价单.xlsx">Excel 样单</a>　·　<a href="docs/Usage.md">使用手册</a>　·　<a href="CHANGELOG.md">版本记录</a>　·　<a href="LICENSE">MIT</a>
+</p>
 
-## 客户改了数量，报价怎么变？
+## 从客户询价到订单回款
 
-> 纸袋改成 300 个，盒子先不要了。
+今天该联系哪位客户？哪份报价还没确认？做批发或定制生意，同时谈着好几笔订单时，打开商机看板就能看清进度。点进一笔报价，还能回看客户原话，核对每次改动。
 
-第一版有 500 个纸袋和 200 个礼盒，合计 **2,440 元**。取消礼盒后，纸袋数量也降到了下一档，单价从 2 元变为 2.40 元。第二版报价 **720 元**。如果客户还说“沿用昨天的价”，系统会按客户、商品和日期查找已发出的历史报价。查不到或有冲突时，留给销售核实。
+| ① 会话工作台 | ② 报价版本 | ③ 订单与收款 |
+| :--- | :--- | :--- |
+| [![来信、商品明细与回复草稿](docs/Inbox-0.34.png)](docs/Inbox-0.34.png) | [![客户修改数量后的报价差异](docs/Revision-0.34.png)](docs/Revision-0.34.png) | [![发货记录和两笔收款](docs/Order-0.34.png)](docs/Order-0.34.png) |
+| 对照来信核对多件商品的规格、数量和单价，编辑回复草稿。 | 比较两版差异，按新数量重算阶梯价。确认后导出 Excel 或打印。 | 转单时预占库存，发货时扣减。分别登记定金和尾款，查看未收余额。 |
 
-| 你要处理的事 | 在哪里核对 |
-| --- | --- |
-| 连续几条消息改了同一笔订单 | [会话工作台](docs/工作台与报价衔接-0.19.md)把来信、回复草稿和商品明细放在一起。可回看原话和两版差异，金额冲突时提示核对 |
-| 客户习惯先看总价，或要求晚些联系 | [客户档案](docs/工作台与客户管理-0.18.md)保留联系人与邮箱。[偏好](docs/个人版-记忆溯源与模型选择.md)经本人确认才生效，可以追溯来源或撤销 |
-| 报价要发出，谁来拍板 | [个人账号](docs/个人工作台-0.26.md)自己确认，团队由另一位授权成员审核。采纳建议只写入草稿，外发另行确认 |
-| 已经收了定金，还差多少 | [转单](docs/Usage.md#订单与库存规则)预占库存，发货扣减。登记 216 元定金后还应收 504 元。凭证由人核对，系统不代收款 |
-| 想知道为什么选了这个商品 | [运行记录与评测](docs/Usage.md#续接询价运行记录与评测)可按 Trace ID 查看工具调用、耗时、回退原因与核价依据 |
+[查看这笔订单的完整演示和时间轴](docs/Demo-0.34.md)
+
+- **客户管理**　联系人、邮箱和历史报价放在同一份[客户档案](docs/工作台与客户管理-0.18.md)里。客户偏好由你确认后才会复用，可以回到原消息，也可以撤销。
+- **历史报价**　客户说「还按昨天的价」，系统按客户、商品和日期核对已发出的报价。如果同一天报过两个不同的价格，系统会提示你核实。
+- **人工确认**　[个人账号](docs/个人工作台-0.26.md)自行确认报价，团队交给另一位有权限的成员审核。采纳 AI 建议只会填入草稿，发送要单独确认。
+- **跟进提醒**　[今日待办](docs/Reminders.md)列出待回复、待发货和应收款项。客户约好晚些联系时，可以暂停跟进。提醒只在应用内显示。
 
 ## 快速体验
 
-**Windows x64**　从[发布页](https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest)下载桌面版，核对 SHA-256 后启动。首版未签名。选择「进入演示工作区」即可用虚构数据试算。正式使用请选择「注册账号」，个人账号自行确认报价。
+**Windows x64 · v0.34.1**　[安装版 EXE](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/QuoteFlow-Setup-0.34.1-x64.exe)　·　[免安装 ZIP](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/QuoteFlow-Desktop-0.34.1-x64.zip)　·　[SHA-256 校验值](https://github.com/icearia0219/QuoteFlow-Desktop/releases/download/v0.34.1/SHA256SUMS.txt)
 
-**从源码运行**
+这个版本未签名，请先核对文件摘要。免安装版需完整解压，再打开 `QuoteFlow.exe`。首次体验无需注册、绑定邮箱或配置模型。
 
-准备 Go 1.25+、Node.js 24 和 npm，首次安装依赖需要联网。在项目根目录运行以下命令。
+1. 选择「进入演示工作区」，在「会话工作台 → 录入来信」选择客户「木禾生活」。
+2. 输入「要一百个小号礼品盒白色的多少钱」，保存后在「消息中心」点「解析并核价」。
+3. 核对演示商品和合计 **520 元**，再试着改数量、保存新版本。正式使用时，选择「注册账号」创建独立工作区。
+
+### 从源码运行
+
+在项目根目录运行以下命令。需要 Go 1.25+、Node.js 24 和 npm，首次安装依赖需要联网。
 
 ```sh
 npm ci --prefix web
@@ -36,13 +51,13 @@ npm run build --prefix web
 go run -tags=nomsgpack .
 ```
 
-1. 打开 [本机演示](http://127.0.0.1:8787)，选择「进入演示工作区」。
-2. 从「会话工作台 → 录入来信」选择木禾生活，填入「要一百个小号礼品盒白色的多少钱」。
-3. 保存后在「消息中心」点「解析并核价」，应看到 **100 × 5.20 元 = 520 元**。这是一笔独立练习。按 Ctrl+C 结束服务，已保存的数据留在 `data/`。
+打开[本机工作台](http://127.0.0.1:8787)，按上面的步骤体验。按 Ctrl+C 结束服务，已保存的数据留在 `data/`。
 
-**Windows 桌面端**　用 PowerShell 7 执行 `./build-desktop.ps1`、`./verify-desktop.ps1`、`./prepare-acceptance.ps1`。在 `release/验收-0.34.1/` 双击「启动验收版.cmd」。安装包未签名，源码仓库不含安装程序。[构建要求](docs/Desktop.md) · [安装升级实测](docs/Upgrade.md)
+构建 Windows 桌面端时，用 PowerShell 7 依次执行 `./build-desktop.ps1`、`./verify-desktop.ps1` 和 `./prepare-acceptance.ps1`。在 `release/验收-0.34.1/` 双击「启动验收版.cmd」。[构建要求](docs/Desktop.md) · [安装升级实测](docs/Upgrade.md)
 
 ## 系统架构
+
+**AI Agent 负责理解询价，Go 负责核价。** 客户说「改成 300 个」时，Agent 先结合前文识别要改的商品。服务端校验商品和数量，再按阶梯价计算金额。销售可以在「运行记录」按 Trace ID 查看工具调用、耗时和回退原因。
 
 ```mermaid
 flowchart TD
@@ -61,6 +76,8 @@ flowchart TD
 - [Agent](internal/agent)可使用本地规则、OpenAI、Claude、DeepSeek 或兼容接口。模型提案需通过校验，金额由[领域代码](internal/domain)按分重算。外部模型启用后，相关客户消息和商品信息可能传给服务商。
 - [固定业务集](docs/eval-delta-v10.json)曾通过 137/137，[模拟工具轨迹](docs/eval-personal-0.21.json)通过 20/20，含失败回退案例。两组历史回归数据均不能代表线上模型准确率。[复测方法](CONTRIBUTING.md)
 
+[Agent 工程笔记](https://icearia0219.github.io/notes.html?series=quoteflow)　·　[工具调用与校验](https://icearia0219.github.io/note.html?id=quoteflow-tool-calls)　·　[客户记忆](https://icearia0219.github.io/note.html?id=quoteflow-customer-memory)　·　[轨迹与评测](https://icearia0219.github.io/note.html?id=quoteflow-evaluations)
+
 ## 渠道与数据
 
 网页聊天和演示区的微信客服模拟可触发建议。正式工作区默认关闭自动辅助。邮件和手动来信在消息中心按需解析。**个人微信没有直连入口**。QQ 邮箱可先单独验证登录和自发自收，再决定是否将专用邮箱绑定到工作区。独立登录检查不会读取已有邮件正文。
@@ -75,7 +92,7 @@ flowchart TD
 
 ## 欢迎提 Issue 和 PR
 
-**哪句话最容易让你报错价？** 比如，客户说“还是按昨天的价”，但昨天同一款纸袋发过两版报价。你希望 QuoteFlow 怎么处理？
+**你在报价或跟单时，最想省掉哪一步？** 欢迎带着自己的使用场景来讨论。
 
 - [提 Issue](https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?template=change.md)　用虚构的商品和金额，写下原报价、客户怎么说、实际结果和你的预期。遇到安装问题或有功能建议也欢迎反馈。
 - [提交 PR](https://github.com/icearia0219/QuoteFlow-Desktop/compare)　第一次贡献可以从[补一条改价测试](internal/agent/reply_test.go)或改进[使用手册](docs/Usage.md)开始。开发和验证步骤见[贡献指南](CONTRIBUTING.md)。
