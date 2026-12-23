@@ -1,4 +1,4 @@
-<h1 align="center"><img src="web/public/logo.svg" width="38" height="38" align="center" alt=""> QuoteFlow</h1>
+<h1 align="center"><img src="web/public/logo.svg" width="32" height="32" align="absmiddle" alt=""> QuoteFlow</h1>
 
 <p align="center">
   <strong>A local-first sales CRM for Windows with an AI quoting assistant.</strong><br>
@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>Download for Windows</strong></a> · <a href="docs/QuoteFlow-demo-0.34.mp4">67-second demo</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="README.md">简体中文</a>
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>Download for Windows</strong></a> · <a href="https://icearia0219.github.io/quoteflow/?lang=en">67-second demo</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="README.md">简体中文</a>
 </p>
 
 ![QuoteFlow sales pipeline with quote stages, amounts and follow-up dates](docs/QuoteFlow-workspace.png)

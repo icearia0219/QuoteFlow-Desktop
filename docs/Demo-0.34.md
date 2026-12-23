@@ -1,8 +1,8 @@
 # 一笔报价如何变成一笔结清的订单
 
-[返回首页](../README.md) · [观看或下载 MP4](QuoteFlow-demo-0.34.mp4) · [桌面体验](Desktop.md)
+[返回首页](../README.md) · [在线播放 67 秒演示](https://icearia0219.github.io/quoteflow/) · [原始 MP4](QuoteFlow-demo-0.34.mp4) · [桌面体验](Desktop.md)
 
-[![从客户询价到收齐尾款](Showcase-0.34.png)](QuoteFlow-demo-0.34.mp4)
+[![从客户询价到收齐尾款](Showcase-0.34.png)](https://icearia0219.github.io/quoteflow/)
 
 ## 67 秒操作导览
 

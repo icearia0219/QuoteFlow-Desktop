@@ -1,4 +1,4 @@
-<h1 align="center"><img src="web/public/logo.svg" width="38" height="38" align="center" alt=""> QuoteFlow</h1>
+<h1 align="center"><img src="web/public/logo.svg" width="32" height="32" align="absmiddle" alt=""> QuoteFlow</h1>
 
 <p align="center">
   <strong>AI 报价与销售跟单助手，把客户询价变成 Excel 报价单，跟进订单直到收齐尾款。</strong><br>
@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="docs/QuoteFlow-demo-0.34.mp4">67 秒演示</a>　·　<a href="https://icearia0219.github.io/note.html?id=quoteflow-start">图文上手</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="README.en.md">English</a>
+  <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="https://icearia0219.github.io/quoteflow/">67 秒演示</a>　·　<a href="https://icearia0219.github.io/note.html?id=quoteflow-start">图文上手</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="README.en.md">English</a>
 </p>
 
 ![QuoteFlow 商机看板，按报价进度查看客户、在谈金额和下次跟进日期](docs/QuoteFlow-workspace.png)
